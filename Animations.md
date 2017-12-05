@@ -1,5 +1,9 @@
 Animations are frequently changing patterns displayed on a Section. Animations work by applying a set of colors (a `Palette`) to individual pixels in the Section. The Animation calculates which color to apply to each individual Pixel based on the Animation's rules. This process repeats on each update, and when performed in rapid succession gives the appearance of a single fluid animation across the Section.
 
+![Plasma Animation](images/plasma-animation.png)
+
+_A Plasma Animation._
+
 Each redraw of an Animation is called a _cycle_. The number of cycles depends on the Animation, but typically it's equal to the number of colors in the Palette. After the last cycle completes, the Animation loops back to the first cycle and starts over. Different animations have different cycle counts depending on their behavior: for example, `Solid` has one cycle (on), `Blink` has two cycles (on and off), and `Wave` has a cycle count equal to the number of colors in the palette (one cycle per color).
 
 ## Contents
@@ -36,7 +40,7 @@ To create an animation, use `Section::set_animation()`. You will need to specify
 
 Section section(10, 10);
 Animation* animation = section.set_animation(AnimationType::Blink, ColorPresets::COLORWHEEL, 12);
-``` 
+```
 
 Some animations (such as Sparkle) support additional parameters. You can set these parameters by calling methods specific to that animation (e.g. `SparkleAnimation::set_threshold()`).
 
@@ -44,7 +48,7 @@ Some animations (such as Sparkle) support additional parameters. You can set the
 Section section(10, 10);
 SparkleAnimation* animation = static_cast<SparkleAnimation*>(section.set_animation(AnimationType::Sparkle, ColorPresets::COLORWHEEL, 12));
 animation->set_threshold(50);
-``` 
+```
 
 ### Setting the Color Palette
 All animations require a color palette. The palette provides the set of colors that the animation uses. You can set the palette when calling `Section::set_animation()` or by using `Animation::set_colors()`. A palette can have up to 256 colors.

@@ -36,6 +36,9 @@ A Layer is a second Section overlaid onto an existing Section. Both Sections run
 
 **Tip:** You can learn more about color merging in the [Colors](Colors) document.
 
+![Layers](images/layer-example.png)
+_Layering Section 2 on top of Section 1 using the alpha MixMode results in Section 3._
+
 Create a Layer by calling `Section::set_layer()`. You will need to specify the `MixMode` used to combine colors from the Layer, and optionally an `alpha` value which determines how much the Layer's colors are blended with the base's colors. This returns a new Layer instance, which contains the Layer's parameters and the new Section managed in the Layer. You can access the overlaid Section using `Section::get_layer()->section`.
 
 Since any Section can have a Layer, you can theoretically stack an unlimited number of Layers by calling the Layer's `set_layer()` method. For example, to add three Layer levels, use `Section::set_layer()->section->set_layer()->section->set_layer()`.
@@ -50,7 +53,7 @@ layer->section->set_animation(AnimationType::RadialAnimation, ColorPresets::COLO
 ```
 
 ## Scrolling
-Scrolling shifts the contents of the pixel grid along the grid itself, making it appear as if the grid's contents are moving. Use `set_scroll()` to define the scroll rate along the x and y axes. The scroll rate determines both the direction and time of the scroll: a positive value scrolls to the left on the x-axis and up on y, otherwise it scrolls right on x and down on y. 
+Scrolling shifts the contents of the pixel grid along the grid itself, making it appear as if the grid's contents are moving. Use `set_scroll()` to define the scroll rate along the x and y axes. The scroll rate determines both the direction and time of the scroll: a positive value scrolls to the left on the x-axis and up on y, otherwise it scrolls right on x and down on y.
 
 Unlike other timing methods, scroll time is measured in terms of refresh cycles, e.g. a value of `2` means the Section will refresh twice before scrolling 1 pixel.
 

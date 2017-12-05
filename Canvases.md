@@ -15,7 +15,13 @@ Canvases let you draw custom shapes and images onto a Section. Canvases can also
 ## Canvas Types
 There are two types of Canvases: `ColorCanvases` and `AnimationCanvases`. A `ColorCanvas` works like an image editor: you choose the shape you want to draw and the color to draw it in, and the Canvas draws the shape in that color.
 
+![Color Canvas](images/color-canvas.png)
+_A color canvas (the three circles and PixelMaestro text) drawn in front of a horizontal Radial Animation._
+
 An `AnimationCanvas` doesn't let you choose a color, but draws the shape using the Section's underlying Animation. For example, if the Section is running a `Blink` Animation, the drawn shape appears to blink.
+
+![Animation Canvas](images/animation-canvas.png)
+_An animation canvas drawn over a vertical Radial Animation._
 
 ## Creating a Canvas
 Create a new Canvas by calling `Section::set_canvas(CanvasType::Type, num_frames)`, where CanvasType is either `AnimationCanvas` or `ColorCanvas` and `num_frames` is the number of frames the Canvas contains (1 by default).
@@ -69,7 +75,7 @@ canvas->erase(0, 5);
 The `draw_rect()` method draws a simple box with the specified origin, size, and whether to `fill` the box or just draw the outline.
 
 ```c++
-// Draw the outline of a 10 x 10 rectangle 
+// Draw the outline of a 10 x 10 rectangle
 bool fill = false;
 canvas->draw_rect(0, 0, 10, 10, fill);
 ```
