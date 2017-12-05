@@ -13,7 +13,7 @@ void setup () {
 	// Sets the refresh interval to 50ms
 	maestro.set_timing(50);
 
-	// Creates a new blinking animation and sets a new Palette using the Colorwheel preset
+	// Creates a new blinking animation and sets the Palette to the Colorwheel preset
 	Animation* animation = maestro.get_section(0)->set_animation(AnimationType::Blink, ColorPresets::COLORWHEEL, 12);
 	// Sets the length of each animation cycle to 500ms
 	animation->set_speed(500);
