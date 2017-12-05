@@ -16,11 +16,13 @@ Canvases let you draw custom shapes and images onto a Section. Canvases can also
 There are two types of Canvases: `ColorCanvases` and `AnimationCanvases`. A `ColorCanvas` works like an image editor: you choose the shape you want to draw and the color to draw it in, and the Canvas draws the shape in that color.
 
 ![Color Canvas](images/color-canvas.png)
+
 _A color canvas (the three circles and PixelMaestro text) drawn in front of a horizontal Radial Animation._
 
 An `AnimationCanvas` doesn't let you choose a color, but draws the shape using the Section's underlying Animation. For example, if the Section is running a `Blink` Animation, the drawn shape appears to blink.
 
 ![Animation Canvas](images/animation-canvas.png)
+
 _An animation canvas drawn over a vertical Radial Animation._
 
 ## Creating a Canvas
