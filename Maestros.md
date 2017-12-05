@@ -41,10 +41,10 @@ If necessary, you can bypass the runtime check and force the Maestro to update u
 The refresh rate is the amount of time (in milliseconds) between updates. This defaults to 50ms (or 20 updates per second). You can get the refresh rate using `get_timing()` and set the refresh rate using `set_timing()`.
 
 ## Interacting with Sections
-You can retrieve a Section using `get_section()`. Pass in the index of the desired Section. For more information, see the [Section documentation](section.md).
+You can retrieve a Section using `get_section()`. Pass in the index of the desired Section. For more information, see the [Section documentation](Section).
 
 ## Setting a Global Brightness Level
 Use `set_brightness()` to set a global brightness level for all Pixels. Global brightness is applied when retrieving a Pixel color via `get_pixel_color(section, index)`. Brightness ranges from 0 (off) to 255 (full).
 
 ## Creating a Show
-Shows let you plan out actions that will execute at a later point in the Mastro's runtime. For more information, see the [Show documentation](show.md).
+Shows let you plan out actions that will execute at a later point in the Mastro's runtime. For more information, see the [Show documentation](Show).
