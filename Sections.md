@@ -26,15 +26,15 @@ Section section = Section(dimensions);
 You will need to assign the Section to a Maestro using `Maestro::set_sections(sections, num_sections)`. A Section can only belong to one Maestro at a time. If you only need one Section, you can fast-track this process by creating the Maestro using `Maestro(columns, rows)`.
 
 ## Animating a Section
-You can display complex color animations on a Section. For more information, see the [Animation](animation.md) document.
+You can display complex color animations on a Section. For more information, see the [Animation](Animations) document.
 
 ## Displaying Custom Shapes and Patterns
-You can draw custom shapes and patterns onto a Section using a Canvas. For more information, see the [Canvas](canvas.md) document.
+You can draw custom shapes and patterns onto a Section using a Canvas. For more information, see the [Canvas](Canvases) document.
 
 ## Using Layers
 A Layer is a second Section overlaid onto an existing Section. Both Sections run independently of each other. When you retrieve a Pixel's color from the base Section, it merges the color with the color of the corresponding Pixel from the Layer's pixel grid. This lets you create complex layered effects.
 
-**Tip:** You can learn more about color merging in the [Colors](colors.md) document.
+**Tip:** You can learn more about color merging in the [Colors](Colors) document.
 
 Create a Layer by calling `Section::set_layer()`. You will need to specify the `MixMode` used to combine colors from the Layer, and optionally an `alpha` value which determines how much the Layer's colors are blended with the base's colors. This returns a new Layer instance, which contains the Layer's parameters and the new Section managed in the Layer. You can access the overlaid Section using `Section::get_layer()->section`.
 
