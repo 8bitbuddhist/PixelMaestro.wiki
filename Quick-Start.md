@@ -23,7 +23,7 @@ void loop() {
 
 	for (unsigned char y = 0; y < maestro.get_section(0)->get_dimensions()->y; y++) {
 		for (unsigned char x = 0; x < maestro.get_section(0)->get_dimensions()->x; x++) {
-			Colors::RGB color = maestro.get_pixel_color(0, x, 0);
+			Colors::RGB color = maestro.get_pixel_color(0, x, y);
 			// Send color values to output device
 		}
 	}
