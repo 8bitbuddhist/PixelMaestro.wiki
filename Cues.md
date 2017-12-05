@@ -1,4 +1,4 @@
-Cues are serialized PixelMaestro commands. Using Cues, you can save a Maestro's configuration to a file, send it to another device, or schedule actions (LINK TO SHOW) to run at a later time.
+Cues are serialized PixelMaestro commands. Using Cues, you can save a Maestro's configuration to a file, send it to another device, or [schedule actions](https://github.com/Anewman2/PixelMaestro/wiki/Shows) to run at a later time.
 
 All Cues pass through a `CueController`. CueControllers are responsible for assembling outgoing Cues and processing incoming Cues. The CueController is in turn managed by a Maestro, which runs the commands that are parsed by the CueController.
 
@@ -14,7 +14,7 @@ All Cues pass through a `CueController`. CueControllers are responsible for asse
 5. [Payload Parameters](#payload-parameters)
 
 ## Enabling the CueController
-Create a new CueController by calling `Maestro::set_cue_controller()`. Calling [`Maesto::set_show()`](show.md) also creates a new CueController.
+Create a new CueController by calling `Maestro::set_cue_controller()`. Calling [`Maesto::set_show()`](https://github.com/Anewman2/PixelMaestro/wiki/Shows) also creates a new CueController.
 
 ```c++
 #include "core/maestro.h"
@@ -106,6 +106,4 @@ Payloads vary in length depending on the command (stored in the _size_ component
 3. **Type**: identifies one of several possible options, e.g. a Canvas type or Animation type. Only certain CueHandlers use this parameter.
 4. **Section**: the index of the Section that this Cue modifies.
 4. **Layer**: the index of the Layer that this Cue modifies in relation to the Section (e.g. a value of *2* affects the Section's Layer's Layer).
-5. **Options**: A variable-length set of options specific to each Action. Most Options are less than 10 bytes long, but some (e.g. setting color arrays or copying Canvas frames) can easily reach 1KB+.
-
-[Home](README.md)
+5. **Options**: A variable-length set of options specific to each Action. Most Options are less than 10 bytes long, but some (e.g. setting color arrays or copying Canvas frames) can easily reach 10KB+.
