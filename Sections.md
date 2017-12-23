@@ -37,7 +37,7 @@ A Layer is a second Section overlaid onto an existing Section. Both Sections run
 **Tip:** You can learn more about color merging in the [Colors](Colors) document.
 
 ![Layers](images/layer-example.png)
-_Layering Section 2 on top of Section 1 using the alpha MixMode results in Section 3._
+_Layering Section 2 (center) on top of Section 1 (left) using the alpha MixMode results in Section 3 (right)._
 
 Create a Layer by calling `Section::set_layer()`. You will need to specify the `MixMode` used to combine colors from the Layer, and optionally an `alpha` value which determines how much the Layer's colors are blended with the base's colors. This returns a new Layer instance, which contains the Layer's parameters and the new Section managed in the Layer. You can access the overlaid Section using `Section::get_layer()->section`.
 
