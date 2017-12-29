@@ -1,4 +1,4 @@
-Maestros are the brains of the PixelMaestro library. They are responsible for coordinating all other components, primarily Sections and Shows. In addition to these, Maestros control global parameters such as the refresh rate and brightness level.
+Maestros are the brains of the PixelMaestro library. They are responsible for coordinating all other components, primarily Sections, Shows, and CueControllers. In addition, Maestros control global parameters such as the refresh rate and brightness level.
 
 ## Contents
 1. [Creating a Maestro](#creating-a-maestro)
@@ -19,7 +19,7 @@ Section sections[] = {
 Maestro maestro(sections, num_sections);
 ```
 
-If you only want to use a single Section, just pass the grid dimensions into the Maestro's constructor. The Maestro automatically creates the new Section:
+If you only need one Section, pass the grid dimensions directly into the Maestro's constructor. The Maestro automatically creates the new Section:
 ```c++
 Maestro maestro(10, 20);
 ```
@@ -27,7 +27,7 @@ Maestro maestro(10, 20);
 You can also use `Maestro::set_sections()` to set the Maestro's Sections.
 
 ## Updating the Maestro
-The `Maestro::update()` method triggers an update of every component managed by the Maestro. The time between refreshes is determined by the `refresh_interval`, which defaults to 50 milliseconds (or 20 updates per second). This means that every 50ms, every component will run through its update routine. Animations and Canvases will draw the next frame, Pixels will calculate their current color, etc.
+The `Maestro::update()` method triggers an update of every component managed by the Maestro. The time between refreshes is determined by the `refresh_interval`, which defaults to 50 milliseconds (20 refreshes per second). This means that every 50ms, every component will run through its update routine. Animations and Canvases will draw the next frame, Pixels will calculate their current color, etc.
 
 **Tip:** `Maestro::update()` is non-blocking, meaning it will not prevent other processes or tasks from executing even on single-threaded devices.
 

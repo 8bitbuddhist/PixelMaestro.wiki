@@ -1,4 +1,5 @@
-The following is an Arduino sketch running a simple Animation:
+This is an Arduino sketch running a blink animation (this sketch was created using [PlatformIO](http://platformio.org/)).
+
 ```c++
 #include <Arduino.h>
 #include <PixelMaestro/colorpresets.h>
@@ -30,5 +31,3 @@ void loop() {
 	}
 }
 ```
-
-`loop()` only updates the Maestro. You'll need to add extra code to copy values from the `color` variable to your output device.

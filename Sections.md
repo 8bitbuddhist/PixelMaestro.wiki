@@ -1,4 +1,4 @@
-Sections manage any and all PixelMaestro components that interact with the pixel grid. They act as a bridge where components such as Animations and Canvases can access and modify individual Pixels. Sections are managed by Maestros.
+Sections manage the PixelMaestro components that interact with the pixel grid. They act as a bridge for components such as Animations and Canvases to access and modify individual Pixels. Sections are managed by Maestros.
 
 ## Contents
 1. [Creating a Section](#creating-a-section)
@@ -12,18 +12,17 @@ Sections manage any and all PixelMaestro components that interact with the pixel
 8. [Other Methods](#other-methods)
 
 ## Creating a Section
-When creating a Section, pass the layout of its Pixel grid in the constructor. The Section automatically allocates the required Pixels.
+When creating a Section, pass the layout of its Pixel grid in the constructor. The Section automatically allocates the required Pixels. The following example creates a Section with a grid 20 Pixels wide and 10 Pixels tall.
 
 ```c++
-Section section = Section(10, 10);
+Section section = Section(20, 10);
 ```
 Alternatively:
 ```c++
-Point dimensions(10, 10);
+Point dimensions(20, 10);
 Section section = Section(dimensions);
 ```
-
-You will need to assign the Section to a Maestro using `Maestro::set_sections(sections, num_sections)`. A Section can only belong to one Maestro at a time. If you only need one Section, you can fast-track this process by creating the Maestro using `Maestro(columns, rows)`.
+Next, assign the Section to a Maestro using `Maestro::set_sections(sections, num_sections)`. If you only need to create one Section, you can fast-track this process by initializing the Maestro using `Maestro(columns, rows)`.
 
 ## Animating a Section
 You can display complex color animations on a Section. For more information, see the [Animation](Animations) document.
