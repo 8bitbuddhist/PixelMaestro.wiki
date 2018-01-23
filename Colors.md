@@ -2,23 +2,14 @@ The Colors class provides methods for creating and managing colors. Colors are b
 
 ## Contents
 1. [Creating Colors](#creating-colors)
-2. [Manipulating Colors](#manipulating-colors)
-3. [Generating Colors](#generating-colors)
-4. [Mixing Colors](#mixing-colors)
-5. [Sample Colors](#sample-colors)
+2. [Generating Colors](#generating-colors)
+3. [Mixing Colors](#mixing-colors)
+4. [Sample Colors](#sample-colors)
 
 ## Creating Colors
-The following example creates a solid blue color by setting the blue channel to full (255) and the red and green channels to 0.
+To create a color, set each color channel to a value between 0 (off) and 255 (full). The following example creates a solid blue color by setting the blue channel to full (255) and the red and green channels to 0.
 ```c++
 Colors::RGB blue = {0, 0, 255};
-```
-
-## Manipulating Colors
-You can directly set, add, subtract, multiply, and divide Colors:
-```c++
-Colors::RGB red = {255, 0, 0};
-Colors::RGB blue = {0, 0, 255};
-Colors::RGB fuchsia = red + blue;	// {255, 0, 255}
 ```
 
 ## Generating Colors
@@ -29,6 +20,13 @@ The `generate_random_color_array()` and `generate_scaling_color_array()` methods
 * Alpha: Blends the second color with the first color by the specified amount (0 - 255, where 0 is none and 255 is full).
 * Multiply: Multiplies the first color by the second.
 * Overlay: Returns the first color if the second color is black (black denotes transparency).
+
+You can also  set, add, subtract, multiply, and divide Colors:
+```c++
+Colors::RGB red = {255, 0, 0};
+Colors::RGB blue = {0, 0, 255};
+Colors::RGB fuchsia = red + blue;	// {255, 0, 255}
+```
 
 ## Sample Colors
 PixelMaestro comes with several predefined colors. These include primary colors (red, green, blue) as well as secondary and tertiary colors. These are available in the `ColorPresets` class.

@@ -1,4 +1,4 @@
-This is an Arduino sketch running a blink animation (this sketch was created using [PlatformIO](http://platformio.org/)).
+This is an Arduino sketch running a blink animation (created using [PlatformIO](http://platformio.org/)).
 
 ```c++
 #include <Arduino.h>
@@ -16,6 +16,7 @@ void setup () {
 
 	// Creates a new blinking animation and sets the Palette to the Colorwheel preset
 	Animation* animation = maestro.get_section(0)->set_animation(AnimationType::Blink, ColorPresets::COLORWHEEL, 12);
+	
 	// Sets the length of each animation cycle to 500ms
 	animation->set_timing(500);
 }

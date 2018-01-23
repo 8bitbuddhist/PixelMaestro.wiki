@@ -1,4 +1,4 @@
-Sections manage the PixelMaestro components that interact with the pixel grid. They act as a bridge for components such as Animations and Canvases to access and modify individual Pixels. Sections are managed by Maestros.
+Sections manage everything that interacts with the 2D pixel grid. They bridge components such as Animations and Canvases to the underlying Pixels. Sections are managed by Maestros.
 
 ## Contents
 1. [Creating a Section](#creating-a-section)
@@ -52,19 +52,23 @@ layer->section->set_animation(AnimationType::RadialAnimation, ColorPresets::COLO
 ```
 
 ## Scrolling
-Scrolling shifts the contents of the pixel grid along the grid itself, making it appear as if the grid's contents are moving. Use `set_scroll()` to define the scroll rate along the x and y axes. The scroll rate determines both the direction and time of the scroll: a positive value scrolls to the left on the x-axis and up on y, otherwise it scrolls right on x and down on y.
+Scrolling shifts the contents of the pixel grid along the grid itself, making it appear as if the grid's contents are moving. Use `set_scroll()` to define the scroll rate and direction along the x and y axes.
 
-Unlike other timing methods, scroll time is measured in terms of refresh cycles, e.g. a value of `2` means the Section will refresh twice before scrolling 1 pixel.
+Scroll time is measured by the amount of time until a scroll is complete (when the Section returns to its starting position). For example, a scroll time of 5000 means a single scroll takes 5 seconds to complete. A scroll time of 2000 means a single scroll takes 2 seconds to complete, etc.
 
-Call `update_scroll()` to trigger a scroll. A scroll is also triggered automatically on each Section update. Setting either axis to 0 disables scrolling on that axis. You can also stop scrolling by calling `remove_scroll()`, which completely disables all scrolling behavior.
+**Note:** The apparent scrolling speed changes relative to the size of the grid. A 10x10 grid will appear to scroll much slower than a 50x50 grid even if they both have the same scroll time. This is because the 50x50 grid needs to cover 50 pixels in the same amount of time that the smaller grid only needs to cover 10.
 
-**Note:** Disabling scrolling will stop the grid in its current location. If you want to move the grid back to the center, set its [offset](#offsetting) to 0.
+Scrolling on the x axis moves the grid from right to left, and scrolling on the y axis moves the grid from bottom to top. You can reverse the scroll direction on either axis by appending `true` or `false` to `set_scroll()`.
 
-The following code scrolls 1 Pixel to the left on every refresh cycle and 2 Pixels down every other refresh cycle.
+The following example completes a scroll to the left every 1000ms and a scroll down every 2000ms.
 
 ```c++
-section->set_scroll(1, -2);
+section->set_scroll(1000, 2000, false, true);
 ```
+
+To disable scrolling on either axis, set its scroll time to 0. You can also completely disable scrolling by calling `remove_scroll()`
+
+**Note:** Disabling scrolling will stop the grid in its current location. If you want to move the grid back to the center, set its [offset](#offsetting) to 0.
 
 ### Offsetting
 Scrolling works by modifying the Section's offset values. You can manually modify these values in order to shift the Section without having to automatically scroll it.
@@ -76,9 +80,9 @@ section->set_offset(5, 1);
 **Note:** Offset will be disabled if scrolling is enabled, since scrolling uses the offset values.
 
 ## Retrieving Pixels and Colors
-At any given time, you can pull a Pixel's color value using the `get_pixel_color(x, y)` method. This takes the Pixel's raw color, processes the Canvas and Layer (if set), and returns an RGB value which you can forward to your output device.
+At any given time, you can grab a Pixel's current color using `Section::get_pixel_color(x, y)`. This takes the Pixel's current color, mixes in the Canvas and Layer colors (if set), and returns an RGB value which you can forward to your output device.
 
-You can also retrieve a Pixel's color using the `Maestro::get_pixel_color(section, x, y)` method. You should use this method instead if you used `Maestro::set_brightness()` to set a global brightness level.
+You can also retrieve a Pixel's color usingv`Maestro::get_pixel_color(section, x, y)`. You should use this method if you set a global brightness level using `Maestro::set_brightness()`.
 
 ## Updating a Section
 To update a Section, call the `Section::update(runtime)` method. This updates the Section along with any objects managed by the Section including the active Animation, the Canvas, all Layers, and each Pixel assigned to that Section. Calling `Maestro::update()` automatically calls this method for you.
@@ -88,5 +92,4 @@ section.update(runtime);
 ```
 
 ## Other Methods
-* `Section::set_all(Colors::RGB\* color)`: Sets all Pixels to the specified color.
 * `Section::set_one(unsigned int index, Colors::RGB\* color)`: Sets the Pixel at the specified array index to the specified color.

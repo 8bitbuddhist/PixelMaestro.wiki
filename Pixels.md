@@ -1,10 +1,10 @@
-A Pixel represents a single unit in a Section's pixel grid. Each Pixel stores its current color, a target color, and instructions on how to reach that target color. Other components (such as Animations) can tell a Pixel to change its color by modifying its target color. Pixels are allocated and managed by Sections.
+A Pixel represents a single LED. Pixels are used to temporarily store color values until they are sent to an output device. Pixels are allocated and managed by Sections.
 
 **Warning**: This is an internal class. You should only work with Pixels through a Section.
 
 ## Contents
 1. [Creating Pixels](#creating-pixels)
-2. [Animating Pixels](#animating-pixels)
+2. [Modifying Pixels](#modifying-pixels)
 3. [Updating Pixels](#updating-pixels)
 4. [Common Methods](#common-methods)
 
@@ -14,12 +14,12 @@ Pixels don't take any parameters.
 Pixel pixel;
 ```
 
-## Animating Pixels
+## Modifying Pixels
 Each Pixel stores three key bits of information: its `current_color_`, its `next_color_`, and its `step_` amount.
 
-`current_color_` is the color that the Pixel is displaying right now. This can be accessed using `Section::get_pixel_color(x, y)` or `Maestro::get_pixel_color(section, x, y)`. This value also gets changed when the Pixel's `update()` method gets called.
+`current_color_` is the color that the Pixel is displaying right now. This can be accessed using `Pixel::get_color()`, `Section::get_pixel_color(x, y)` or `Maestro::get_pixel_color(section, x, y)`. This value also updates when the Pixel's `update()` method is called and `next_color_` is a non-null value.
 
-`next_color_` points to the color that the Pixel will switch to on the next animation cycle. During an animation cycle, if fading is enabled, `current_color_` will gradually approach `next_color_` until the cycle is complete, at which point the RGB values of `current_color_` are set to those of `next_color_`. If fading is not enabled, `current_color_` will immediately jump to `next_color_` when starting the next cycle.
+`next_color_` points to the color that the Pixel will switch to on the next animation cycle. During an animation cycle, if fading is enabled, `current_color_` will gradually approach `next_color_` until the cycle is complete, at which point the RGB values of `current_color_` are set to those of `next_color_`. If fading is not enabled, `current_color_` immediately jumps to `next_color_` at the start of the next cycle.
 
 When fading, `step_` is used to calculate the amount of change between the Pixel's `current_color_` and its `next_color_` at the start of each animation cycle. On each refresh, the `step_` amount is applied to the `current_color_`, which blends the Pixel in the direction of `next_color_`. The number of steps is tracked in `step_count_` and is equal to the animation cycle interval divided by the refresh rate. This is not used when fading is disabled.
 
@@ -28,5 +28,5 @@ Calling a Pixel's `update()` method triggers a single refresh of the Pixel. A re
 
 ## Common methods
 * `Pixel::get_color()`: Retrieves the Pixel's current RGB color value.
-* `Pixel::set_next_color(Colors::RGB\* next_color, uint8_t step_count)`: Sets the next color for the Pixel. On update, the Pixel will switch from its current color to the target color. 
+* `Pixel::set_next_color(Colors::RGB\* next_color, uint8_t step_count)`: Sets the next color for the Pixel. On update, the Pixel will switch from its current color to the target color.
 * `Pixel::update()`: Calculates and applies the Pixel's current color. If fading is enabled, the Pixel will be set to some intermediate color based on the interval specified in `set_next_color()`. If fading is not enabled, the Pixel jumps immediately to `next_color_`.

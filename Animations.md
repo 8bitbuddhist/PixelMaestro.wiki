@@ -16,22 +16,22 @@ _A Plasma Animation._
 
 ## Animation Types
 
-|Name|Description|Supported Orientations|
-|---|---|---|
-|Solid|Displays the Palette without changing.|Horizontal<br/>Vertical|
-|Blink|Cycles between the Solid animation and off.|Horizontal<br/>Vertical|
-|Cycle|Cycles the entire grid through each of the colors stored in the Palette.|None|
-|Wave|Similar to the Solid animation except the colors move across the grid.|Horizontal<br/>Vertical|
-|Merge|Converges the Palette into the center of the Section.|Horizontal<br/>Vertical|
-|Random|Changes each pixel to a random color in the Palette.|None|
-|Sparkle|Activates random pixels on each cycle and turns the others off.|Horizontal<br/>Vertical|
-|Radial|Radiates the Palette from the center of the grid in a series of concentric circles.|Horizontal<br/>Vertical|
-|Mandelbrot|Displays a [Mandelbrot set](https://en.wikipedia.org/wiki/Mandelbrot_set) with colors radiating from the center.|Horizontal<br/>Vertical|
-|Plasma|Displays a plasma effect.|None|
-|Lightning|Displays lightning bolts arcing from one end of the grid to the other.|Horizontal<br/>Vertical|
+|Name|Description|Supported Orientations|Number of Cycles|
+|---|---|---|---|
+|Solid|Displays the Palette without changing.|Horizontal<br/>Vertical|1|
+|Blink|Cycles between the Solid animation and off.|Horizontal<br/>Vertical|2|
+|Cycle|Cycles the entire grid through each of the colors stored in the Palette.|None|[Color Count]|
+|Wave|Similar to the Solid animation except the colors move across the grid.|Horizontal<br/>Vertical|[Color Count]|
+|Merge|Converges the Palette into the center of the Section.|Horizontal<br/>Vertical|[Color Count]|
+|Random|Changes each pixel to a random color in the Palette.|None|N/A|
+|Sparkle|Activates random pixels on each cycle and turns the others off.|Horizontal<br/>Vertical|N/A|
+|Radial|Radiates the Palette from the center of the grid in a series of concentric circles.|Horizontal<br/>Vertical|[Color Count]|
+|Mandelbrot|Displays a [Mandelbrot set](https://en.wikipedia.org/wiki/Mandelbrot_set) with colors radiating from the center.|Horizontal<br/>Vertical|[Color Count]|
+|Plasma|Displays a plasma effect.|None|[Color Count]|
+|Lightning|Displays lightning bolts arcing from one end of the grid to the other.|Horizontal<br/>Vertical|N/A|
 
 ## Cycles
-Animations consist of one or more _cycles_. A cycle is a single stage in the Animation. The number of cycles depends on the Animation, but typically it's equal to the number of colors in the Palette. After the last cycle completes, the Animation loops back to the first cycle and starts over. Different animations have different cycle counts depending on their behavior: for example, `Solid` has one cycle (on), `Blink` has two cycles (on and off), and `Wave` has a cycle count equal to the number of colors in the palette (one cycle per color).
+Animations consist of one or more _cycles_. A cycle is a single stage in the Animation. The number of cycles depends on the Animation, but typically it's equal to the number of colors in the Palette. After the last cycle completes, the Animation loops back to the first cycle and starts over. Different animations have different cycle counts depending on their behavior: for example, `Solid` has one cycle (on), `Blink` has two cycles (on and off), and `Wave` has a cycle count equal to the number of colors in the palette (one cycle per color). Randomly-generated animations (e.g. `Sparkle`) don't use cycle counts and instead generate a brand new image after completing a cycle.
 
 ## Creating an Animation
 To create an animation, use `Section::set_animation()`. You will need to specify the animation type and a color palette.

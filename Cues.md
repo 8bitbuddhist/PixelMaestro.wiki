@@ -1,6 +1,4 @@
-Cues are PixelMaestro commands that have been serialized for transport. Using Cues, you can save a Maestro's configuration to a file, send commands to another device, or [schedule actions](Shows.md) to run at a later time.
-
-All Cues pass through a `CueController`. CueControllers assemble outgoing Cues and process incoming Cues. CueControllers are managed by Maestros, which run the commands that are parsed by the CueController.
+Cues are serialized PixelMaestro commands. Using Cues, you can save a Maestro's configuration to a file, send commands to another device, or [schedule actions](Shows.md) to run at a later time.
 
 **Warning:** Cues are RAM-hungry. You may run into issues on low-memory devices such as Arduinos.
 
@@ -14,6 +12,8 @@ All Cues pass through a `CueController`. CueControllers assemble outgoing Cues a
 5. [Payload Parameters](#payload-parameters)
 
 ## Initializing the CueController
+All Cues pass through a `CueController`. A CueController is responsible for assembling Cues that are being sent and processing Cues that are being received. The CueController is managed by a Maestro, which it uses to both build and run Cues.
+
 Start the CueController by calling `Maestro::set_cue_controller()`. Calling [`Maesto::set_show()`](https://github.com/Anewman2/PixelMaestro/wiki/Shows) also starts the CueController.
 
 ```c++
@@ -36,11 +36,13 @@ CueController* controller = maestro.set_cue_controller(buffer_size);
 ### Enabling CueHandlers
 The CueController itself doesn't create or run Cues. Instead, it delegates this to `CueHandlers`, which map Cues to and from PixelMaestro commands. Each of the core PixelMaestro classes has an associated CueHandler responsible for mapping its methods to and from Cues.
 
-To use a CueHandler, you have to enable it in the CueController using `CueController::enable_handler(CueController::Handler handler)`. This tells the CueController that the CueHandler is available to process any incoming Cues that match the CueHandler. For example, enabling a `SectionCueHandler` means the CueController can handle Cues generated using a `SectionCueHandler`.
+To use a CueHandler, you have to enable it in the CueController using `CueController::enable_handler(CueController::Handler handler)`. This tells the CueController that the CueHandler is available to process any incoming Cues that match the CueHandler. For example, enabling a `SectionCueHandler` means the CueController can handle Cues generated using a `SectionCueHandler`. If the CueController receives a Cue but can't match it to an appropriate CueHandler, it will drop the Cue.
 
 ```c++
 SectionCueHandler* handler = static_cast<SectionCueHandler*>(controller->enable_handler(CueController::Handler::SectionHandler));
 ```
+
+**Tip**: To save on memory, only enable the CueHandlers you need.
 
 ## Creating Cues
 You can create a Cue by calling a method in an enabled CueHandler. For example, to create a Cue that changes a Section's dimensions, enable the `SectionCueHandler` and call `SectionCueHandler::set_dimensions(section, layer, x, y)`. `section` is the index of the Section that you want to modify (relative to the Maestro), and `layer` is the index of the Layer you want to modify (relative to the Section). Leaving the Layer index as 0 modifies the Section itself. This generates a Cue and stores it in the CueController's buffer. This also returns a pointer to the buffer, but you can also use `CueController::get_cue()`.

@@ -18,7 +18,7 @@ There are three types of Canvases: `ColorCanvas`, `PaletteCanvas`, and `Animatio
 
 ![Color Canvas](images/color-canvas.png)
 
-_A `ColorCanvas` (the red, green, and blue circles and text) with a `RadialAnimation` in the background._
+_A `ColorCanvas` (the concentric red, green, and blue circles and text) with a `RadialAnimation` in the background._
 
 A `PaletteCanvas` is similar to a `ColorCanvas`: you can draw shapes using colors that you select. The difference is that the Canvas works off of a color palette similar to an Animation. You specify the colors in the palette when creating the Canvas (or by using `PaletteCanvas::set_colors()`), and specify the color by its index in the palette. This limits the number of colors in the image to 255, but this also reduces memory requirements compared to `ColorCanvases`.
 
