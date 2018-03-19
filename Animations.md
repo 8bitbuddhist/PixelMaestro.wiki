@@ -1,8 +1,4 @@
-`Animations` are visual effects rendered onto a `Section`. Each Animation has a different pattern that it displays. On each Section update, the Animation draws a new frame of the pattern and sets each `Pixel` to the appropriate color. Drawing these patterns several times per second is what creates the appearance of a fluid motion.
-
-![Plasma Animation](images/plasma-animation.png)
-
-_A Plasma Animation._
+`Animations` are visual effects rendered onto a `Section`. Each Animation has a different pattern that it displays. On each update, the Animation draws a new frame of the pattern and sets each `Pixel` to the appropriate color. This process repeats continuously, creating the appearance of a fluid animation.
 
 ## Contents
 1. [Animation Types](#animation-types)
@@ -15,6 +11,9 @@ _A Plasma Animation._
 5. [Toggling Fading](#toggling-fading)
 
 ## Animation Types
+
+The following animation types are available:
+
 |Name|Preview|Description|Supported Orientations|Number of Cycles|Reversable|
 |---|---|---|---|---|---|
 |Blink|![Blink animation preview](images/animation-blink.gif)|Cycles between the Solid Animation and off.|Horizontal<br/>Vertical|2|False|
@@ -24,13 +23,16 @@ _A Plasma Animation._
 |Mandelbrot|![Mandelbrot animation preview](images/animation-mandelbrot.gif)|Displays a [Mandelbrot set](https://en.wikipedia.org/wiki/Mandelbrot_set) with colors radiating from the center.|Horizontal|[Palette size]|True|
 |Plasma|![Plasma animation preview](images/animation-plasma.gif)|Displays a plasma effect.|N/A|[Palette size]|True|
 |Radial|![Radial animation preview](images/animation-radial.gif)|Radiates the Palette from the center of the grid in a series of concentric circles.|Horizontal<br/>Vertical|[Palette size]|True|
-|Random|![Random animation preview](images/animation-random.png)|Sets each Pixel to a random Palette color.|N/A|N/A|False|
+|Random|![Random animation preview](images/animation-random.gif)|Sets each Pixel to a random Palette color.|N/A|N/A|False|
 |Solid|![Solid animation preview](images/animation-solid.png)|Displays the Palette as it is without changing.|Horizontal<br/>Vertical|1|False|
-|Sparkle|![Sparkle animation preview](images/animation-sparkle.gif)|Activates random pixels and turns the rest off.|Horizontal<br/>Vertical|N/A|False|
+|Sparkle|![Sparkle animation preview](images/animation-sparkle.gif)|Activates a select number of random pixels.|Horizontal<br/>Vertical|N/A|False|
 |Wave|![Wave animation preview](images/animation-wave.gif)|Scrolls the Palette across the Section.|Horizontal<br/>Vertical|[Palette size]|True|
 
 ## Creating an Animation
-To create an Animation, use `Section::set_animation()`and specify the Animation type. Animations require a [`Palette`](Palettes), which you can specify using `Animation::set_palette()`.
+
+To create an Animation, use `Section::set_animation()`and specify the Animation type. The Animation automatically scales to the Section, so you can use any Animation with any Section layout.
+
+Animations also require a [`Palette`](Palettes), which you can specify using `Animation::set_palette()`. An Animation won't run until it has a Palette set.
 
 ```c++
 #include "core/palette.h"
