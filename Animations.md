@@ -14,19 +14,19 @@
 
 The following animation types are available:
 
-|Name|Preview|Description|Supported Orientations|Number of Cycles|Reversable|
+|Name|Preview|Description|Supported Orientations|Number of Cycles|Reversible|
 |---|---|---|---|---|---|
-|Blink|![Blink animation preview](images/animation-blink.gif)|Cycles between the Solid Animation and off.|Horizontal<br/>Vertical|2|False|
-|Cycle|![Cycle animation preview](images/animation-cycle.gif)|Cycles the entire grid through each of the colors stored in the Palette.|N/A|[Palette size]|True|
-|Fire|![Fire animation preview](images/animation-fire.gif)|Displays a fire with rising smoke.|Horizontal|N/A|False|
-|Lightning|![Lightning animation preview](images/animation-lightning.gif)|Displays lightning bolts arcing from one end of the grid to the other.|Horizontal<br/>Vertical|N/A|False|
-|Mandelbrot|![Mandelbrot animation preview](images/animation-mandelbrot.gif)|Displays a [Mandelbrot set](https://en.wikipedia.org/wiki/Mandelbrot_set) with colors radiating from the center.|Horizontal|[Palette size]|True|
-|Plasma|![Plasma animation preview](images/animation-plasma.gif)|Displays a plasma effect.|N/A|[Palette size]|True|
-|Radial|![Radial animation preview](images/animation-radial.gif)|Radiates the Palette from the center of the grid in a series of concentric circles.|Horizontal<br/>Vertical|[Palette size]|True|
-|Random|![Random animation preview](images/animation-random.gif)|Sets each Pixel to a random Palette color.|N/A|N/A|False|
-|Solid|![Solid animation preview](images/animation-solid.png)|Displays the Palette as it is without changing.|Horizontal<br/>Vertical|1|False|
-|Sparkle|![Sparkle animation preview](images/animation-sparkle.gif)|Activates a select number of random pixels.|Horizontal<br/>Vertical|N/A|False|
-|Wave|![Wave animation preview](images/animation-wave.gif)|Scrolls the Palette across the Section.|Horizontal<br/>Vertical|[Palette size]|True|
+|Blink|![Blink animation preview](images/animation-blink.gif)|Cycles between the Solid Animation and off.|Horizontal<br/>Vertical|2||
+|Cycle|![Cycle animation preview](images/animation-cycle.gif)|Cycles the entire grid through each of the colors stored in the Palette.||[Palette size]|X|
+|Fire|![Fire animation preview](images/animation-fire.gif)|Displays a fire with rising smoke.|Horizontal|||
+|Lightning|![Lightning animation preview](images/animation-lightning.gif)|Displays lightning bolts arcing from one end of the grid to the other.|Horizontal<br/>Vertical|||
+|Mandelbrot|![Mandelbrot animation preview](images/animation-mandelbrot.gif)|Displays a [Mandelbrot set](https://en.wikipedia.org/wiki/Mandelbrot_set) with colors radiating from the center.|Horizontal|[Palette size]|X|
+|Plasma|![Plasma animation preview](images/animation-plasma.gif)|Displays a plasma effect.||[Palette size]|X|
+|Radial|![Radial animation preview](images/animation-radial.gif)|Radiates the Palette from the center of the grid in a series of concentric circles.|Horizontal<br/>Vertical|[Palette size]|X|
+|Random|![Random animation preview](images/animation-random.gif)|Sets each Pixel to a random Palette color.||||
+|Solid|![Solid animation preview](images/animation-solid.png)|Displays the Palette as it is without changing.|Horizontal<br/>Vertical|1||
+|Sparkle|![Sparkle animation preview](images/animation-sparkle.gif)|Activates a select number of random pixels.|Horizontal<br/>Vertical|||
+|Wave|![Wave animation preview](images/animation-wave.gif)|Scrolls the Palette across the Section.|Horizontal<br/>Vertical|[Palette size]|X|
 
 ## Creating an Animation
 
