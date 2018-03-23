@@ -38,6 +38,10 @@ An `AnimationCanvas` draws an image using the Section's Animation. That is, inst
 
 _An `AnimationCanvas` drawn over a `RadialAnimation`._
 
+![Animated animation Canvas](images/animation-canvas.gif)
+
+_An `AnimationCanvas` in motion._
+
 ## Creating a Canvas
 
 Create a new Canvas by calling `Section::set_canvas(CanvasType type, uint16_t num_frames)`. `type` is the type of the Canvas you want to create, and `num_frames` is the number of frames allocated (used for [Canvas animations](#animating-a-canvas)).
