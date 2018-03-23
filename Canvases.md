@@ -1,4 +1,4 @@
-A Canvas lets you draw custom shapes, images, and animations onto a Section.
+Canvases let you draw custom shapes and images onto a Section, similar to an image editor.
 
 ## Contents
 1. [Canvas Types](#canvas-types)
@@ -16,15 +16,15 @@ A Canvas lets you draw custom shapes, images, and animations onto a Section.
 
 ## Canvas Types
 
-There are three types of Canvases: `ColorCanvas`, `PaletteCanvas`, and `AnimationCanvas`.
+PixelMaestro provides multiple different Canvas types: `ColorCanvases`, `PaletteCanvases`, and `AnimationCanvases`. Each Canvas is interacted with in different ways and result in different outputs.
 
-A `ColorCanvas` works like a traditional image editor. You choose the shape you want to draw and the color to draw it in, and the Canvas draws the shape in that color.
+A `ColorCanvas` works similar to a traditional image editor. You choose the shape you want to draw and the color to draw it in, and the Canvas draws the shape in that color.
 
 ![Color Canvas](images/color-canvas.png)
 
 _A `ColorCanvas` over a black background._
 
-A `PaletteCanvas` is similar to a `ColorCanvas` in that you draw shapes using colors that you select. The difference is that the `PaletteCanvas` works off of a color palette similar to an [`Animation`](Animations). You set the Palette when creating the Canvas (or by using `PaletteCanvas::set_colors()`), then pick a color to draw in based on its index in the Palette. This limits the number of colors in the image to 255\*, but this also significantly reduces the amount of memory required when compared to `ColorCanvases`.
+A `PaletteCanvas` is like a `ColorCanvas` in that you draw shapes using colors that you select. The difference is that a `PaletteCanvas` works off of [`Palettes`](Palettes), just like an [`Animation`](Animations). You set the Palette when creating the Canvas (or by using `PaletteCanvas::set_colors(Palette* palette)`), then pick a color to draw in based on its index in the Palette. This limits the number of colors in the image to 255\*, but this also significantly reduces the amount of memory required when compared to `ColorCanvases`.
 
 _\* Actually 256, but the 256th color is reserved for missing/invalid colors, which appear as black._
 
@@ -32,7 +32,7 @@ _\* Actually 256, but the 256th color is reserved for missing/invalid colors, wh
 
 _A `PaletteCanvas` with its associated palette._
 
-An `AnimationCanvas` "draws" an image using the Section's Animation. That is, instead of drawing a color, it shows the Section's currently running Animation. Imagine that the Canvas is layered over the Animation, and drawing is equivalent to poking holes in the Canvas.
+An `AnimationCanvas` draws an image using the Section's Animation. That is, instead of drawing a color, it shows the Section's currently running Animation. Imagine that the Canvas is layered over the Animation, and drawing is equivalent to poking holes in the Canvas.
 
 ![Animation Canvas](images/animation-canvas.png)
 
@@ -40,7 +40,7 @@ _An `AnimationCanvas` drawn over a `RadialAnimation`._
 
 ## Creating a Canvas
 
-Create a new Canvas by calling `Section::set_canvas(CanvasType, num_frames)`, where `num_frames` is the frame count (used for animations and defaults to 1).
+Create a new Canvas by calling `Section::set_canvas(CanvasType type, uint16_t num_frames)`. `type` is the type of the Canvas you want to create, and `num_frames` is the number of frames allocated (used for [Canvas animations](#animating-a-canvas)).
 
 ```c++
 // Declare a new ColorCanvas

@@ -1,4 +1,4 @@
-`Animations` are visual effects rendered onto a `Section`. Each Animation has a different pattern that it displays. On each update, the Animation draws a new frame of the pattern and sets each `Pixel` to the appropriate color. This process repeats continuously, creating the appearance of a fluid animation.
+`Animations` are visual effects rendered onto a [`Section`](Sections). Each Animation has a different pattern that it displays. On each update, the Animation draws a new frame of the pattern and sets each [`Pixel`](Pixel) to the appropriate color. This process repeats continuously, creating a continuous motion.
 
 ## Contents
 1. [Animation Types](#animation-types)
@@ -30,9 +30,11 @@ The following animation types are available:
 
 ## Creating an Animation
 
-To create an Animation, use `Section::set_animation()`and specify the Animation type. The Animation automatically scales to the Section, so you can use any Animation with any Section layout.
+Animations are managed by [`Sections`](Sections). To create an Animation, use `Section::set_animation(AnimationType type, bool preserve_settings)`. The `AnimationType` is the type of Animation you want to create. When switching from one Animation to another, `preserve_settings` copies the old Animation's settings to the new Animation.
 
-Animations also require a [`Palette`](Palettes), which you can specify using `Animation::set_palette()`. An Animation won't run until it has a Palette set.
+**Tip:** Animations automatically scale to the Section, so you can use any Animation with any grid size or layout.
+
+Animations require you to provide a set of colors for it to use (called a [`Palette`](Palettes)). These colors determine the Animation's output. To set a Palette, use `Animation::set_palette()`. An Animation won't run until it has a Palette set.
 
 ```c++
 #include "core/palette.h"
@@ -40,16 +42,16 @@ Animations also require a [`Palette`](Palettes), which you can specify using `An
 
 Section section(10, 10);
 // Create a blink Animation
-Animation* animation = section.set_animation(AnimationType::Blink);
-animation->set_palette(new Palette(ColorPresets::Colorwheel, 12));
+Animation* animation = section.set_animation(AnimationType::Blink, false);
+animation->set_palette(&ColorPresets::Colorwheel_Palette);
 ```
 
-If the Section already has an Animation, `set_animation()` replaces the existing Animation. If you want to retain the old Animation's properties (such as its Palette, orientation, and timing), add `true` as a second parameter. Leaving this parameter omitted defaults to `false`.
+If the Section already has an Animation, `set_animation()` replaces the existing Animation. If you want to retain the old Animation's properties (such as its Palette, orientation, and timing), set `preserve_settings` to true. Leaving this parameter omitted defaults to `false`.
 
 ```c++
 // Set a blink Animation
 Animation* old_animation = section.set_animation(AnimationType::Blink);
-old_animation->set_palette(new Palette(ColorPresets::Colorwheel, 12));
+old_animation->set_palette(&ColorPresets::Colorwheel_Palette);
 old_animation->set_timer(500);
 old_animation->set_fade(false);
 old_animation->set_orientation(Animation::Orientations::VERTICAL);
@@ -60,9 +62,8 @@ Animation* new_animation = section.set_animation(AnimationType::Wave, true);
 
 ### Setting the Color Palette
 
-Animations require you to provide a set of colors for it to use (called a [`Palette`](Palettes)). These colors determine the Animation's output.
+The color palette sets the colors that the Animation uses to animate each Pixel. The following example sets a Palette of three colors: red, green, and blue. Depending on the Animation, one of these colors (or a mix) will be displayed on each Pixel.
 
-The following example sets a Palette of three colors: red, green, and blue. Depending on the Animation, one of these colors (or a mix) will be displayed on each Pixel.
 ```c++
 Colors::RGB colors[] = {Colors::RED, Colors::GREEN, Colors::BLUE};
 animation->set_palette(new Palette(colors, 3));
@@ -72,7 +73,7 @@ animation->set_palette(new Palette(colors, 3));
 
 ### Setting Additional Options
 
-Some Animations (such as Sparkle) support additional parameters. You can set these parameters by calling methods specific to that Animation (e.g. `SparkleAnimation::set_threshold()`).
+Some Animations support additional parameters. You can set these parameters by calling methods specific to that Animation (e.g. `SparkleAnimation::set_threshold()`).
 
 ```c++
 Section section(10, 10);
@@ -97,10 +98,7 @@ static_cast<SparkleAnimation*>(animation)->set_threshold(51);
 
 ### Animation Cycles
 
-Animations have one or more steps called _cycles_. The number of cycles varies by Animation, but it's typically equal to the number of colors in the Palette. After the last cycle completes, the Animation starts over from the beginning.
-
-Different Animations have different cycle counts. For example, the `Solid` Animation has one cycle (on), `Blink` has two cycles (on and off), and `Wave` has as many cycles as Palette colors (one cycle per color). Randomly generated Animations (e.g. `Sparkle`) don't use cycle counts and instead generate a brand new pattern for each cycle.
-
+Each Animation is made up of multiple individual steps called _cycles_. The number of cycles varies by Animation, but it's typically equal to the number of colors in the Palette. For example, the `Solid` Animation has one cycle (on), `Blink` has two cycles (on and off), and `Wave` has as many cycles as Palette colors (one cycle per color). Randomly generated Animations (e.g. `Sparkle`) don't use cycle counts and instead generate a brand new pattern for each cycle. After the last cycle completes, the Animation starts over from the beginning.
 
 ## Setting the Orientation
 
@@ -117,7 +115,7 @@ The _timing interval_ is the amount of time (in milliseconds) that a single cycl
 
 You can also set a _delay interval_. The delay interval is the amount of time (in milliseconds) that the Animation waits before starting a new cycle. For example, an Animation with a speed of 500ms and a delay of 1000ms will animate for 500ms, then wait 1000ms before starting its next cycle.
 
-**Note**: Delay intervals only apply when fading is enabled.
+**Note**: Delays only apply when fading is enabled.
 
 ### Toggling Fading
 
