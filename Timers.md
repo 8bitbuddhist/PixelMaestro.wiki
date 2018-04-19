@@ -10,7 +10,7 @@ Timers track the passage of time for components with repeating actions, such as 
 
 Timers are used to determine when to perform a repeated action such as scrolling a Section or redrawing an Animation. There are two components to a Timer: the `last_run_time` and the `interval`. The last_run_time stores the last time that the Timer executed, and the interval is the amount of time that must pass from the `last_run_time` before the Timer runs again. When the Timer does run, it sets a flag that its parent component watches for. The Timer then changes its `last_run_time` to the current time, and the process starts over.
 
-Timers are designed to repeat - that is, if the `interval` is set to 1000 milliseconds, the Timer will reset its flag every 1000 ms.
+Timers are designed to repeat - that is, if the `interval` is set to 1000 milliseconds, the Timer will fire every 1000 ms.
 
 ## Creating a Timer
 

@@ -12,7 +12,7 @@ Cues are serialized PixelMaestro commands. Using Cues, you can save a Maestro's 
 
 ## Initializing the CueController
 
-All Cues pass through a `CueController`. CueControllers are responsible for assembling Cues that are being sent, and processing Cues that are being received. CueControllers are managed by [Maestros](Maestros).
+All Cues pass through a `CueController`. CueControllers are responsible for assembling Cues for sending, as well as processing incoming Cues. CueControllers are managed by [Maestros](Maestros).
 
 Start the CueController by calling `Maestro::set_cue_controller()`. Calling [`Maesto::set_show()`](https://github.com/Anewman2/PixelMaestro/wiki/Shows) also starts the CueController.
 
@@ -55,11 +55,9 @@ You can create a Cue by calling a method in an enabled CueHandler. The method na
 
 For example, to create a Cue that changes a Section's dimensions, enable the `SectionCueHandler` and call `SectionCueHandler::set_dimensions(section, layer, x, y)`. This generates a Cue and stores it in the CueController's buffer. This also returns a pointer to the buffer, but you can also use `CueController::get_cue()`.
 
-The following example creates a Canvas on a Layer, then draws a circle onto the Canvas. This is just an example, as you normally wouldn't generate and run a Cue on the same Maestro:
+The following example sets a `Layer`, then sets an `Animation` on the `Layer`. This is just an example, as you normally wouldn't generate and run a Cue on the same Maestro:
 
 ```c++
-#include "cue/cuecontroller.h"
-#include "cue/canvascuehandler.h"
 #include "cue/sectioncuehandler.h"
 
 ...
@@ -68,14 +66,23 @@ int section_index = 0;
 
 // How far down the Layer is.
 // For example, an index of 1 affects the base Section's Layer, while an index of 2 affects the Layer's Layer.
-int layer_index = 1;
+int layer_index = 0;
 
-SectionCueHandler* section_handler = static_cast<SectionCueHandler*>(controller->enable_handler(CueController::Handler::SectionCueHandler));
-section_handler->add_canvas(section_index, layer_index, CanvasType::ColorCanvas);
+// Enable CueHandlers
+SectionCueHandler* section_handler = static_cast<SectionCueHandler*>(controller->enable_section_cue_handler());
+AnimationCueHandler* animation_handler = static_cast<AnimationCueHandler*>(controller->enable_animation_cue_handler());
+
+// Set the new Layer
+section_handler->set_layer(section_index, layer_index, Colors::MixMode::Overlay);
 controller->run();
 
-CanvasCueHandler* canvas_handler = static_cast<CanvasCueHandler*>(controller->enable_handler(CueController::Handler::CanvasCueHandler));
-canvas_handler->draw_circle(section_index, layer_index, Colors::GREEN, 5, 5, 2, true);
+// Create an Animation on the new Layer
+layer_index += 1
+section_handler->set_animation(section_index, layer_index, AnimationType::Solid);
+controller->run();
+
+// Set the Animation's Palette
+animation_handler->set_palette(section_index, layer_index, &ColorPresets::Colorwheel_Palette);
 controller->run();
 ```
 

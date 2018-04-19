@@ -69,7 +69,7 @@ Colors::RGB colors[] = {Colors::RED, Colors::GREEN, Colors::BLUE};
 animation->set_palette(new Palette(colors, 3));
 ```
 
-**Tip:** You can find pre-defined colors in the `ColorPresets` class.
+**Tip:** You can find pre-defined colors and Palettes in the `ColorPresets` class.
 
 ### Setting Additional Options
 
@@ -86,14 +86,14 @@ static_cast<SparkleAnimation*>(animation)->set_threshold(51);
 |Animation|Option Name|Description|
 |---|---|---|
 |Fire|Multiplier|The scale of the flames rising through the grid.|
-|Lightning|Bolts|The number of bolts displayed at a time.|
+|Lightning|Bolts|The number of bolts displayed on each cycle.|
 |Lightning|Fork Chance|The chance for a bolt to create a fork.|
-|Lightning|Drift|Sets the direction and rate that a bolt will travel in during its arc.|
+|Lightning|Drift|The direction and amount that a bolt will travel in during its arc.|
 |Radial|Resolution|The width of each "spoke" when oriented vertically.|
-|Plasma|Resolution|The detail in each plasma orb.|
+|Plasma|Resolution|The detail level of each plasma orb.|
 |Plasma|Size|The size of each plasma orb.|
 |Sparkle|Threshold|The chance for any one Pixel to be activated.|
-|Wave|Mirror|Mirrors the wave across the axis that it's traveling on.|
+|Wave|Mirror|Whether to mirror the wave across the axis that it's traveling on.|
 |Wave|Skew|How far each row is offset from the previous row.|
 
 ### Animation Cycles

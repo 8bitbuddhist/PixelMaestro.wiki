@@ -1,4 +1,4 @@
-This guide will walk you through using PixelMaestro to drive a basic 10x10 grid of LEDs.
+This guide will walk you through setting up and using PixelMaestro to drive a 10x10 grid of LEDs.
 
 ## Contents
 
@@ -6,39 +6,39 @@ This guide will walk you through using PixelMaestro to drive a basic 10x10 grid 
   - [Core Concepts](#core-concepts)
     - [What's a Section?](#whats-a-section)
     - [What's a Maestro?](#whats-a-maestro)
-  - [How Do I Use PixelMaestro?](#how-do-i-use-pixelmaestro)
+  - [Using PixelMaestro](#using-pixelmaestro)
     - [Sample Sketch](#sample-sketch)
 
 <!-- TOC END -->
 
 ## Core Concepts
 
-First, we'll introduce the key components of PixelMaestro: `Sections` and `Maestros`.
+Let's start by introducing two key components of PixelMaestro: `Sections` and `Maestros`.
 
 ### What's a Section?
 
-A [`Section`](Sections) is arguably the most important component, since it directly affects the output of the LED grid. `Sections` create a virtual copy of the grid in memory (called a _framebuffer_), allowing various components to interact with it before sending its output to the actual hardware. `Sections` act as a bridge for other components that directly modify LED colors (such as [`Canvases`](Canvases) and [`Animations`](Animations)) and also let you directly get and set colors for individual LEDs.
+A [`Section`](Sections) is a virtual 2D grid of LEDs. It stores and maintains an array of LED objects in memory (known as a _framebuffer_). `Sections` control the way other components (such as [`Canvases`](Canvases) and [`Animations`](Animations)) alter the output of each LED. Through `Sections`, you can access each LED's current color and forward its output to the actual hardware.
 
-`Sections` are assigned to `Maestros`. While one `Maestro` can manage multiple `Sections`, a `Section` can only be managed by one `Maestro`. This means you can coordinate multiple different LED grids using a single Maestro.
+Each `Section` is assigned to a `Maestro`. A `Section` can only be assigned to one `Maestro`, but one `Maestro` can have multiple `Sections` assigned to it.
 
 ### What's a Maestro?
 
-[`Maestros`](Maestros) are the brains of PixelMaestro. They're responsible for controlling and coordinating all other components, especially for timing purposes. They're also where you can set global parameters such as the brightness level and refresh rate of all Sections. [`Shows`](Shows) and [`Cues`](Cues) are also managed through `Maestros`.
+[`Maestros`](Maestros) are the brains behind PixelMaestro. They're responsible for controlling and coordinating all other components, particularly for timing purposes. They're also where you set global parameters such as the grid's maximum brightness and refresh rate. [`Shows`](Shows) and [`Cues`](Cues) are also managed through `Maestros`. By default, Maestros update every 50 milliseconds (20 times per second) for an effective frame rate of 20 frames per second (fps).
 
-While you don't necessarily _need_ a `Maestro` to run PixelMaestro, you'll miss out on a lot of functionality if you don't create one.
+A `Maestro` can manage multiple `Sections`. While you don't necessarily _need_ a `Maestro` to run PixelMaestro, they add a great deal of convenience and functionality.
 
-## How Do I Use PixelMaestro?
+## Using PixelMaestro
 
-The setup process has four steps:
+There are four steps to using PixelMaestro:
 
-1. Create a new `Maestro` and define the `Section(s)` that it will manage.
+1. Initialize a new `Maestro` and define the `Section(s)` that it will manage.
 2. Perform any initial configuration of the `Maestro` and `Section(s)`. This includes setting `Animations`, `Canvases`, `Shows`, etc.
-3. Run the Maestro's `update()` method in a continuous loop and provide it with the program's runtime. This ensures the `Maestro` and its components are constantly updated.
-4. Copy the contents of the `Section's` framebuffer to the output device. The exact implementation depends on the type of device you're trying to output to.
+3. Run the Maestro's `update()` method in a continuous loop, providing it with the program's current runtime on each loop. This ensures the `Maestro` and its components are constantly updated.
+4. Copy the contents of the `Section's` framebuffer to the output device. The exact implementation varies depending on the type of device you're outputting to.
 
 ### Sample Sketch
 
-Below is a sample Arduino sketch created using [PlatformIO](http://platformio.org/). It creates a `Section` representing a 10x10 grid, sets a basic blinking animation, then retrieves each pixel's color from the framebuffer.
+Below is a sample Arduino sketch created using [PlatformIO](http://platformio.org/). It creates a `Section` representing a 10x10 grid, sets a simple blinking animation, then retrieves each pixel's color from the framebuffer.
 
 **Tip:** You can pair PixelMaestro with a library like [NeoPixel](https://github.com/adafruit/Adafruit_NeoPixel) to pass colors from the `Section` to the LEDs.
 
@@ -66,7 +66,8 @@ void setup () {
 	 * The ColorPresets class provides several pre-built colors and palettes.
 	 * We'll decrease the Animation's cycle time (making it blink every second) and disable fading.
 	 */
-	 Animation* animation = section->set_animation(AnimationType::Blink, &ColorPresets:Rainbow_Palette);
+	 Animation* animation = section->set_animation(AnimationType::Blink);
+   animation->set_palette(&ColorPresets:Rainbow_Palette);
 	 animation->set_timer(500);
 	 animation->set_fade(false);
 }
@@ -74,7 +75,7 @@ void setup () {
 void loop() {
 	/*
 	 * Update the Maestro. This refreshes every component including the Section and its Animation.
-	 * update() is non-blocking, so you can add other actions and they will continue running.
+	 * update() is non-blocking, so you can run other actions within the loop.
 	 */
 	if (maestro.update(millis())) {
 		// Step through the grid and retrieve each pixel's color.

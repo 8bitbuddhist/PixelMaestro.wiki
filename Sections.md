@@ -1,4 +1,4 @@
-At its core, a Section is a 2D representation of individual pixels laid out in a grid. Sections act as a bridge for components such as [Animations](Animations) and [Canvases](Canvases) to interact directly with pixels. Each Section is managed by a [Maestro](Maestros).
+A Section is a logical representation of pixels laid out in a 2D grid. Sections act as a bridge for components such as [Animations](Animations) and [Canvases](Canvases) to interact directly with pixels. Each Section is managed by a [Maestro](Maestros).
 
 ## Contents
 1. [Creating a Section](#creating-a-section)
@@ -13,7 +13,7 @@ At its core, a Section is a 2D representation of individual pixels laid out in a
 
 ## Creating a Section
 
-Sections can be created in one of two ways: by declaring a `Section` object directly, or by declaring a Maestro with an implicit Section. In either case, you will need to specify the dimensions of the Section in terms of rows and columns.
+Sections can be created in one of two ways: by declaring a `Section` object directly, or by declaring a Maestro while providing dimensions. In either case, you will need to specify the dimensions of the Section in terms of rows and columns.
 
 When declaring a Section directly, you will need to assign the Section to a Maestro using `Maestro::set_sections(Section* sections, uint8_t num_sections)`. The following example creates and assigns two Sections: one 10 pixels wide and 20 pixels tall, and another 30 pixels wide and 40 pixels tall:
 
@@ -27,7 +27,7 @@ Maestro maestro(sections, 2);
 
 **Note:** A single Maestro can manage up to 256 Sections.
 
-When declaring a Section implicitly, declare a Maestro and pass the number of rows and columns in the constructor. This automatically allocates a single Section with the dimensions specified.
+When passing dimensions to a Maestro, declare a Maestro and pass the number of rows and columns in the constructor. This automatically allocates a single Section (which is deleted when the Maestro's lifespan ends) with the dimensions specified.
 
 ```c++
 Maestro maestro(10, 20);
@@ -77,7 +77,7 @@ layer_animation->set_palette(ColorPresets::Colorwheel_Palette);
 
 ## Scrolling
 
-Scrolling shifts each Pixel across the Section, making it appear as if the Pixels are moving. Use `Section::set_scroll(uint16_t x_interval, uint16_t y_interval, bool x_reverse, bool y_reverse)` to define the scroll interval and direction along the x and y axes. The scroll interval is the amount of time it takes for the Section to complete a single scroll and return to its starting position. Reverse swaps the direction that Pixels move across the Section. By default, scrolling on the x axis moves the grid from right to left, and scrolling on the y axis moves the grid from bottom to top.
+Scrolling shifts each Pixel across the Section, making it appear as if the entire Section is moving. Use `Section::set_scroll(uint16_t x_interval, uint16_t y_interval, bool x_reverse, bool y_reverse)` to define the scroll interval and direction along the x and y axes. The scroll interval is the amount of time it takes for the Section to complete a single scroll and return to its starting position. Reverse swaps the direction that Pixels move across the Section. By default, scrolling on the x axis moves the grid from right to left, and scrolling on the y axis moves the grid from bottom to top.
 
 **Tip:** The apparent scrolling speed changes relative to the size of the grid. A 10x10 grid will appear to scroll much slower than a 50x50 grid even if they both have the same scroll interval. This is because the 50x50 grid needs to cover 50 pixels in the same amount of time that the smaller grid only needs to cover 10, even though they both complete at the same time.
 
@@ -87,7 +87,7 @@ This example scrolls to the right once every 2000 milliseconds and down once eve
 section->set_scroll(2000, 1000, false, true);
 ```
 
-To disable scrolling on either axis, set its scroll rate to 0. You can also completely disable scrolling by calling `remove_scroll()`
+To disable scrolling on either axis, set its scroll rate to 0. You can also completely disable scrolling by calling `remove_scroll()`.
 
 **Tip:** Disabling scrolling will stop the grid in its current location. If you want to move the grid back to the center, set its [offset](#offsetting) to 0.
 

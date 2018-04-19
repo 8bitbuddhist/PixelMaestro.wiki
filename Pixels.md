@@ -1,6 +1,6 @@
 A Pixel represents a single LED. Pixels are used to temporarily store color values until they are sent to an output device. Pixels are allocated and managed by Sections.
 
-**Warning**: This is an internal class. You should only work with Pixels through a Section.
+**Warning**: This is an internal class. You should only interact with Pixels through a Section.
 
 ## Contents
 1. [Creating Pixels](#creating-pixels)

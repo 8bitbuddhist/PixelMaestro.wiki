@@ -30,7 +30,7 @@ You can also use `Maestro::set_sections()` to set the Maestro's Sections.
 
 ## Updating the Maestro
 
-The `Maestro::update()` method triggers an update of every component managed by the Maestro. The time between refreshes is determined by the `refresh_interval`, which defaults to 50 milliseconds (20 refreshes per second). This means that every 50ms, every single component will run through its update routine. Animations and Canvases will draw the next frame, Pixels will calculate their current color, etc.
+The `Maestro::update()` method triggers an update of every component managed by the Maestro. The time between refreshes is determined by the Maestro's `refresh_interval`, which defaults to 50 milliseconds (20 refreshes per second). This means that every 50ms, every single component that the Maestro controls runs through its update routine. Animations and Canvases draw their next frames, Pixels calculate their current colors, etc.
 
 **Tip:** `Maestro::update()` is non-blocking, meaning it will not prevent other tasks from running even on single-threaded devices.
 
@@ -62,4 +62,4 @@ Shows let you plan out actions that will execute at a later point in the Mastro'
 
 ## Synchronizing Components
 
-Each component under a Maestro has one or more [Timers](Timers) that tell it when to update. Although unlikely, these Timers may eventually fall out of sync. You can use `Maestro::sync()` to set each Timer's last run time to the same time. This ensures that each Timer starts from the same reference point going forward.
+Each component under a Maestro has one or more [Timers](Timers) that tell it when to update. Although unlikely, these Timers may fall out of sync over time. You can use `Maestro::sync()` to set each Timer's last run time to the same time. This ensures that each Timer starts from the same reference point going forward.

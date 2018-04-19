@@ -1,9 +1,9 @@
 Canvases let you draw custom shapes and images onto a Section, similar to an image editor.
 
 ## Contents
-1. [Canvas Types](#canvas-types)
+1. [Overview](#overview)
 2. [Creating a Canvas](#creating-a-canvas)
-	1. [Setting PaletteCanvas Colors](#setting-palettecanvas-colors)
+	1. [Setting a Palette](#setting-a-palette)
 3. [Animating a Canvas](#animating-a-canvas)
 	1. [Frames](#frames)
 	2. [Switching Frames](#switching-frames)
@@ -14,58 +14,42 @@ Canvases let you draw custom shapes and images onto a Section, similar to an ima
 	4. [Triangles](#triangles)
 	5. [Clearing the Canvas](#clearing-the-canvas)
 
-## Canvas Types
+## Overview
 
-PixelMaestro provides multiple different Canvas types: `ColorCanvases`, `PaletteCanvases`, and `AnimationCanvases`. Each Canvas is interacted with in different ways and result in different outputs.
+A `Canvas` is a free drawing surface overlaying a Section. You can draw objects, text, and other shapes similar to an image editor. Using a [`Palette`](Palettes), you simply choose a shape to draw and the color to draw it in, and the Canvas draws the shape in that color.
 
-A `ColorCanvas` works similar to a traditional image editor. You choose the shape you want to draw and the color to draw it in, and the Canvas draws the shape in that color.
+![Canvas](images/palette-canvas.png)
 
-![Color Canvas](images/color-canvas.png)
+_A `Canvas` with its associated palette._
 
-_A `ColorCanvas` over a black background._
+By default, `Canvases` have transparent backgrounds. This means you can have a `Canvas` with an [`Animation`](Animations) rendered behind it. Even though `Palettes` support up to 256 colors, `Canvases` can only access the first 255. The last color is reserved for transparency.
 
-A `PaletteCanvas` is like a `ColorCanvas` in that you draw shapes using colors that you select. The difference is that a `PaletteCanvas` works off of [`Palettes`](Palettes), just like an [`Animation`](Animations). You set the Palette when creating the Canvas (or by using `PaletteCanvas::set_colors(Palette* palette)`), then pick a color to draw in based on its index in the Palette. This limits the number of colors in the image to 255\*, but this also significantly reduces the amount of memory required when compared to `ColorCanvases`.
-
-_\* Actually 256, but the 256th color is reserved for missing/invalid colors, which appear as black._
-
-![Palette Canvas](images/palette-canvas.png)
-
-_A `PaletteCanvas` with its associated palette._
-
-An `AnimationCanvas` draws an image using the Section's Animation. That is, instead of drawing a color, it shows the Section's currently running Animation. Imagine that the Canvas is layered over the Animation, and drawing is equivalent to poking holes in the Canvas.
-
-![Animation Canvas](images/animation-canvas.png)
-
-_An `AnimationCanvas` drawn over a `RadialAnimation`._
-
-![Animated animation Canvas](images/animation-canvas.gif)
-
-_An `AnimationCanvas` in motion._
+**Tip:** `Palettes` can be used for both `Animations` and `Canvases`.
 
 ## Creating a Canvas
 
-Create a new Canvas by calling `Section::set_canvas(CanvasType type, uint16_t num_frames)`. `type` is the type of the Canvas you want to create, and `num_frames` is the number of frames allocated (used for [Canvas animations](#animating-a-canvas)).
+Create a new Canvas by calling `Section::set_canvas(uint16_t num_frames)`, where `num_frames` is the frame count for [animated canvases](#animating-a-canvas). Leave this blank to create a Canvas with a single frame.
 
 ```c++
-// Declare a new ColorCanvas
-ColorCanvas* canvas = static_cast<ColorCanvas*>(section->set_canvas(CanvasType::ColorCanvas));
+// Declare a new Canvas with a single frame
+Canvas* canvas = section->set_canvas();
 ```
 
-If you want to animate the Canvas, set the number of frames to 2 or more. Frames are described in more detail in the section [Animating a Canvas](#animating-a-canvas).
+To create an animated `Canvas`, set the number of frames to 2 or more. Frames are described in more detail in the section [Animating a Canvas](#animating-a-canvas).
 
 ```c++
 int num_frames = 10;
 // Declare a new ColorCanvas with 10 frames
-section->set_canvas(CanvasType::ColorCanvas, num_frames);
+section->set_canvas(num_frames);
 ```
 
-### Setting PaletteCanvas Colors
+### Setting the Palette
 
-PaletteCanvases require you to set a [`Palette`](Palettes.md). Use `PaletteCanvas::set_palette(Palette* palette)` to set the palette.
+Canvases require you to set a [`Palette`](Palettes.md). Use `Canvas::set_palette(Palette* palette)` to set the palette.
 
 ```c++
-PaletteCanvas* canvas = static_cast<PaletteCanvas*>(section->set_canvas(CanvasType::PaletteCanvas));
-canvas->set_palette(new Palette(ColorPresets::Colorwheel, 12));
+Canvas* canvas = section->set_canvas();
+canvas->set_palette(&ColorPresets::Colorwheel_Palette);
 ```
 
 ## Animating a Canvas
@@ -90,9 +74,7 @@ Canvases use a Cartesian coordinate system. The origin (0, 0) is at the top-left
 
 #### Drawing in Color
 
-ColorCanvases and PaletteCanvases require you to specify the color to draw shapes in. You pass the color as a parameter in the appropriate `draw()` method.
-
-For ColorCanvases, pass a `Colors::RGB` object of the color you want to use. For PaletteCanvases, pass the index of the color in the Canvas' Palette..
+When drawing a shape, you must specify the color that you want to draw in according to its index in the `Palette`. You provide this index as a parameter in the `draw()` method that you want to call.
 
 ### Lines
 
