@@ -2,9 +2,8 @@ The Colors class provides methods for creating and managing colors. Colors are b
 
 ## Contents
 1. [Creating Colors](#creating-colors)
-2. [Generating Colors](#generating-colors)
-3. [Mixing Colors](#mixing-colors)
-4. [Sample Colors](#sample-colors)
+2. [Mixing Colors](#mixing-colors)
+3. [Sample Colors](#sample-colors)
 
 ## Creating Colors
 
@@ -16,9 +15,7 @@ Colors::RGB blue = {0, 0, 255};
 
 You can also create a completely random color by calling `Colors::generate_random_color()`.
 
-## Generating Colors
-
-The `generate_random_color_array()` and `generate_scaling_color_array()` methods can help you quickly create new color palettes. Pass a starting color, the array that you want to populate, and the number of colors you wish to generate. You can also provide additional parameters to tweak the output of the palette.
+For color palettes, you can use the `generate_scaling_color_array()` method. Pass the initial color, the target color, the array that you want to populate, and the number of colors, and it will automatically create a gradient of colors from the starting color to the target color. You can also use `generate_random_color_array()` to create a completely random color set.
 
 ## Mixing Colors
 

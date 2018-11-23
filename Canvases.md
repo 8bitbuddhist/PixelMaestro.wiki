@@ -115,7 +115,7 @@ Font *font = new Font5x8();
 canvas->draw_text(0, 0, font, "PixelMaestro");
 ```
 
-**Note:** PixelMaestro uses bitmap fonts. All fonts inherit from the [Font class](../src/canvas/fonts/font.h). For an example, see the included [5x8 font](../src/canvas/fonts/font5x8.h).
+**Note:** PixelMaestro uses bitmap fonts. All fonts inherit from the [Font class](../blob/master/src/canvas/fonts/font.h). For an example, see the included [5x8 font](../blob/master/src/canvas/fonts/font5x8.h).
 
 ### Triangles
 

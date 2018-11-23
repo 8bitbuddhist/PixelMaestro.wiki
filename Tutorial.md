@@ -17,13 +17,15 @@ Let's start by introducing two key components of PixelMaestro: `Sections` and `M
 
 ### What's a Section?
 
-A [`Section`](Sections) is a virtual 2D grid of LEDs. It stores and maintains an array of LED objects in memory (known as a _framebuffer_). `Sections` control the way other components (such as [`Canvases`](Canvases) and [`Animations`](Animations)) alter the output of each LED. Through `Sections`, you can access each LED's current color and forward its output to the actual hardware.
+A [`Section`](Sections) is a virtual 2D grid of pixels. It maintains this grid in memory as an array known as a *framebuffer*. Each pixel corresponds to an individual LED and primarily stores color values for output. `Sections` also manage other components that affect output, such as [`Canvases`](Canvases) and [`Animations`](Animations).
 
 Each `Section` is assigned to a `Maestro`. A `Section` can only be assigned to one `Maestro`, but one `Maestro` can have multiple `Sections` assigned to it.
 
 ### What's a Maestro?
 
-[`Maestros`](Maestros) are the brains behind PixelMaestro. They're responsible for controlling and coordinating all other components, particularly for timing purposes. They're also where you set global parameters such as the grid's maximum brightness and refresh rate. [`Shows`](Shows) and [`Cues`](Cues) are also managed through `Maestros`. By default, Maestros update every 50 milliseconds (20 times per second) for an effective frame rate of 20 frames per second (fps).
+[`Maestros`](Maestros) are the brains behind PixelMaestro. They manage and coordinate all other components, particularly `Sections` and [`Shows`](Shows). They're also where you set global parameters such as the grid's maximum brightness and refresh rate. Lastly, `Maestros` provide a means to access an individual pixel's color for output to your physical hardware.
+
+By default, Maestros update every 50 milliseconds (20 times per second) for an effective frame rate of 20 frames per second (fps). You can change this using `Maestro::set_timer(milliseconds)`;
 
 A `Maestro` can manage multiple `Sections`. While you don't necessarily _need_ a `Maestro` to run PixelMaestro, they add a great deal of convenience and functionality.
 
@@ -33,12 +35,12 @@ There are four steps to using PixelMaestro:
 
 1. Initialize a new `Maestro` and define the `Section(s)` that it will manage.
 2. Perform any initial configuration of the `Maestro` and `Section(s)`. This includes setting `Animations`, `Canvases`, `Shows`, etc.
-3. Run the Maestro's `update()` method in a continuous loop, providing it with the program's current runtime on each loop. This ensures the `Maestro` and its components are constantly updated.
-4. Copy the contents of the `Section's` framebuffer to the output device. The exact implementation varies depending on the type of device you're outputting to.
+3. Run the Maestro's `update()` method in a continuous loop and provide it with the program's current runtime on each loop. This refreshes the `Maestro` and all of its components.
+4. Copy the contents of the `Section's` framebuffer to the output device. The exact implementation will vary depending on the type of device you're outputting to.
 
 ### Sample Sketch
 
-Below is a sample Arduino sketch created using [PlatformIO](http://platformio.org/). It creates a `Section` representing a 10x10 grid, sets a simple blinking animation, then retrieves each pixel's color from the framebuffer.
+Below is a sample Arduino sketch created using [PlatformIO](http://platformio.org/). It creates a `Section` representing a 10x10 grid, sets a simple blinking animation using a pre-made color scheme, then retrieves each pixel's color from the framebuffer.
 
 **Tip:** You can pair PixelMaestro with a library like [NeoPixel](https://github.com/adafruit/Adafruit_NeoPixel) to pass colors from the `Section` to the LEDs.
 
@@ -66,10 +68,10 @@ void setup () {
 	 * The ColorPresets class provides several pre-built colors and palettes.
 	 * We'll decrease the Animation's cycle time (making it blink every second) and disable fading.
 	 */
-	 Animation* animation = section->set_animation(AnimationType::Blink);
-   animation->set_palette(&ColorPresets:Rainbow_Palette);
-	 animation->set_timer(500);
-	 animation->set_fade(false);
+	Animation* animation = section->set_animation(AnimationType::Blink);
+	animation->set_palette(&ColorPresets:Rainbow_Palette);
+	animation->set_timer(500);
+	animation->set_fade(false);
 }
 
 void loop() {
