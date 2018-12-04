@@ -1,15 +1,17 @@
 A Section is a logical representation of pixels laid out in a 2D grid. Sections act as a bridge for components such as [Animations](Animations) and [Canvases](Canvases) to interact directly with pixels. Each Section is managed by a [Maestro](Maestros).
 
 ## Contents
-1. [Creating a Section](#creating-a-section)
-2. [Interacting With Pixels](#interacting-with-pixels)
-3. [Animating a Section](#animating-a-section)
-4. [Displaying Custom Shapes and Patterns](#displaying-custom-shapes-and-patterns)
-5. [Using Layers](#using-layers)
-6. [Scrolling](#scrolling)
-	1. [Offsetting](#offsetting)
-7. [Retrieving Pixels and Colors](#retrieving-pixels-and-colors)
-8. [Updating a Section](#updating-a-section)
+- [Contents](#contents)
+- [Creating a Section](#creating-a-section)
+- [Interacting With Pixels](#interacting-with-pixels)
+- [Animating a Section](#animating-a-section)
+- [Displaying Custom Shapes and Patterns](#displaying-custom-shapes-and-patterns)
+- [Setting a Brightness Level](#setting-a-brightness-level)
+- [Using Layers](#using-layers)
+- [Scrolling](#scrolling)
+	- [Offsetting](#offsetting)
+- [Retrieving Pixels and Colors](#retrieving-pixels-and-colors)
+- [Updating a Section](#updating-a-section)
 
 ## Creating a Section
 
@@ -51,6 +53,10 @@ Animations let you display dynamic visual effects on a Section. To learn more se
 ## Displaying Custom Shapes and Patterns
 
 Canvases let you draw custom shapes and patterns. To learn more, see the [Canvas](Canvases) document.
+
+## Setting a Brightness Level
+
+You can change the Section's brightness using `Section::set_brightness(uint8_t brightness)`. Brightness controls the luminosity of each Pixel. Brightness applies when using `Section::get_pixel_color()`, but now when retrieving a Pixel's color directly.
 
 ## Using Layers
 
@@ -103,9 +109,9 @@ section->set_offset(5, 1);
 
 ## Retrieving Pixels and Colors
 
-You can fetch the current color of any Pixel using `Section::get_pixel_color(uint16_t x, uint16_t y)`. This takes the Pixel's current color, mixes in the Canvas and Layer colors (if set), and returns an RGB value which you can forward to your output device.
+You can fetch the current color of any Pixel using `Section::get_pixel_color(uint16_t x, uint16_t y)`. This takes the Pixel's current color, mixes in the Canvas and Layer colors (if set), applies the Section's brightness level, and returns an RGB value which you can forward to your output device.
 
-You can also retrieve a Pixel's color using `Maestro::get_pixel_color(uint8_t section_index, uint16_t x, uint16_t y)`. You should use this method if you set any Maestro parameters such as a global brightness level.
+You can also retrieve a Pixel's color using `Maestro::get_pixel_color(uint8_t section_index, uint16_t x, uint16_t y)`.
 
 ## Updating a Section
 

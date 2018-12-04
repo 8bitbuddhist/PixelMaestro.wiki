@@ -1,13 +1,14 @@
 Maestros are the brains behind PixelMaestro. They coordinate all other components including [Sections](Sections), [Shows](Shows), and [CueControllers](Cues). Maestros also control global parameters such as the refresh rate and brightness level.
 
 ## Contents
-1. [Creating a Maestro](#creating-a-maestro)
-2. [Updating the Maestro](#updating-the-maestro)
-3. [Changing the Refresh Rate](#changing-the-refresh-rate)
-4. [Interacting with Sections](#interacting-with-sections)
-5. [Setting a Global Brightness Level](#setting-a-global-brightness-level)
-6. [Creating a Show](#creating-a-show)
-7. [Synchronizing Components](#synchronizing-components)
+- [Contents](#contents)
+- [Creating a Maestro](#creating-a-maestro)
+- [Updating the Maestro](#updating-the-maestro)
+- [Changing the Refresh Rate](#changing-the-refresh-rate)
+- [Interacting with Sections](#interacting-with-sections)
+- [Setting a Global Brightness Level](#setting-a-global-brightness-level)
+- [Creating a Show](#creating-a-show)
+- [Synchronizing Components](#synchronizing-components)
 
 ## Creating a Maestro
 When creating a Maestro, you need to provide at least one Section for it to manage. The following creates two Sections; one with a 10x20 Pixel grid and another with a 20x30 grid:
@@ -54,7 +55,7 @@ You can retrieve a Section using `get_section()`. Pass in the index of the desir
 
 ## Setting a Global Brightness Level
 
-Use `set_brightness()` to set a global brightness level for all Pixels. Global brightness is applied when retrieving a Pixel color via `get_pixel_color(section, index)`. Brightness ranges from 0 (off) to 255 (full).
+Use `set_brightness()` to set a global brightness level for all Sections. Global brightness changes each individual Section's brightness by calling `Section::set_brightness()`. Brightness ranges from 0 (off) to 255 (full).
 
 ## Creating a Show
 
