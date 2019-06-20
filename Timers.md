@@ -1,10 +1,14 @@
+# Timers
+
 Timers track the passage of time for components with repeating actions, such as Animations and Canvases.
 
 ## Contents
-1. [Overview](#overview)
-2. [Creating a Timer](#creating-a-timer)
-3. [Changing the Interval](#changing-the-interval)
-4. [Starting and Stopping a Timer](#starting-and-stopping-a-timer)
+- [Timers](#timers)
+  - [Contents](#contents)
+  - [Overview](#overview)
+  - [Creating a Timer](#creating-a-timer)
+  - [Changing the Interval](#changing-the-interval)
+  - [Starting and Stopping a Timer](#starting-and-stopping-a-timer)
 
 ## Overview
 

@@ -1,9 +1,15 @@
+
+# Colors
+
 The Colors class provides methods for creating and managing colors. Colors are based on the RGB color model and are stored as 24-bit objects (8 bits dedicated to each color channel). Colors are defined by the `Colors::RGB` struct.
 
 ## Contents
-1. [Creating Colors](#creating-colors)
-2. [Mixing Colors](#mixing-colors)
-3. [Sample Colors](#sample-colors)
+
+- [Colors](#colors)
+	- [Contents](#contents)
+	- [Creating Colors](#creating-colors)
+	- [Mixing Colors](#mixing-colors)
+	- [Sample Colors](#sample-colors)
 
 ## Creating Colors
 

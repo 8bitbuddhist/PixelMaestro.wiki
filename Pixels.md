@@ -1,36 +1,75 @@
-A Pixel represents a single LED. Pixels are used to temporarily store color values until they are sent to an output device. Pixels are allocated and managed by Sections.
 
-**Warning**: This is an internal class. You should only interact with Pixels through a Section.
+# Pixel
+
+A Pixel represents a single LED. Pixels are used to store color values until they can be sent to an output device.
 
 ## Contents
-1. [Creating Pixels](#creating-pixels)
-2. [Modifying Pixels](#modifying-pixels)
-3. [Updating Pixels](#updating-pixels)
-4. [Common Methods](#common-methods)
+
+- [Pixel](#pixel)
+	- [Contents](#contents)
+	- [Creating Pixels](#creating-pixels)
+	- [How Pixels Work](#how-pixels-work)
+	- [Performance Options](#performance-options)
+		- [Disabling Fading](#disabling-fading)
+		- [Enabling Accurate Fading](#enabling-accurate-fading)
 
 ## Creating Pixels
 
-Pixels don't take any parameters.
+Pixels don't take any parameters. Pixels are automatically allocated and managed by Sections, so you shouldn't have to initialize one yourself.
+
 ```c++
 Pixel pixel();
 ```
 
-## Modifying Pixels
+**Important**: While you *can* work with Pixels directly, it's much easier to manage them through a Section. Even if you only need a single Pixel, you should still create a 1x1 Section and use it to control the Pixel.
 
-Each Pixel stores three key bits of information: its `current_color_`, its `next_color_`, and its `step_` amount.
+## How Pixels Work
 
-`current_color_` is the color that the Pixel is displaying right now. This can be accessed using `Pixel::get_color()`, `Section::get_pixel_color(x, y)` or `Maestro::get_pixel_color(section, x, y)`. This value also updates when the Pixel's `update()` method is called and `next_color_` is a non-null value.
+Each Pixel stores two key bits of information: its `current_color_` and `step_`.
 
-`next_color_` points to the color that the Pixel will switch to on the next animation cycle. During an animation cycle, if fading is enabled, `current_color_` will gradually approach `next_color_` until the cycle is complete, at which point the RGB values of `current_color_` are set to those of `next_color_`. If fading is not enabled, `current_color_` immediately jumps to `next_color_` at the start of the next cycle.
+`current_color_` is the color that the Pixel is set to right now. You can access this color using `Pixel::get_color()`, `Section::get_pixel_color(x, y)` or `Maestro::get_pixel_color(section, x, y)`.
 
-When fading, `step_` is used to calculate the amount of change between the Pixel's `current_color_` and its `next_color_` at the start of each animation cycle. On each refresh, the `step_` amount is applied to the `current_color_`, which blends the Pixel in the direction of `next_color_`. The number of steps is tracked in `step_count_` and is equal to the animation cycle interval divided by the refresh rate. This is not used when fading is disabled.
+`step_` is an array used to fade the Pixel to its new color. It stores the amount that each color channel will increment by when calling the Pixel's `update()` method. For example, if the Pixel is currently black and you want to set it to white, `step_` stores `{255, 255, 255}`. On `update()`, the value of `step_` is applied to `current_color_`, changing it to white.
 
-## Updating Pixels
+In order to support gradual color transitions (i.e. fading), the Pixel's parent Section stores a `step_count_`. `step_count_` tracks the number of iterations the Pixel must go through before it reaches its target color. For example, if the Pixel the Pixel is currently black, and you want it to fade to white over 5 frames, you can use:
 
-Calling a Pixel's `update()` method triggers a single refresh of the Pixel. A refresh tells the Pixel to move one step from its current color towards its target color.
+```c++
+section.set_step_count(5);
+section.set_pixel_color(x, y, ColorPresets::White);
+```
 
-## Common methods
+Now instead of storing `{255, 255, 255}` in `step_`, the Pixel stores `{51, 51, 51}`. Note that `set_step_count()` applies to *all* Pixels managed by the Section, and will automatically decrement on each `update()`.
 
-* `Pixel::get_color()`: Retrieves the Pixel's current RGB color value.
-* `Pixel::set_next_color(Colors::RGB\* next_color, uint8_t step_count)`: Sets the next color for the Pixel. On update, the Pixel will switch from its current color to the target color.
-* `Pixel::update()`: Calculates and applies the Pixel's current color. If fading is enabled, the Pixel will be set to some intermediate color based on the interval specified in `set_next_color()`. If fading is not enabled, the Pixel jumps immediately to `next_color_`.
+**Tip:** Setting `step_count_` to `1` before using `set_next_color()` will force the color to change immediately. Otherwise, the color will fade.
+
+```c++
+// Change colors immediately
+section.set_step_count(1);
+section.set_pixel_color(x, y, ColorPresets::Black);
+```
+
+Calling a Pixel's `update()` method triggers an immediate refresh of the Pixel. As long as the `step_count_` is greater than 0, the Pixel will step towards its next color. `update()` is automatically called by the Pixel's parent `Section` when it updates.
+
+## Performance Options
+
+### Disabling Fading
+
+To save on RAM, you can disable fading by enabling the `PIXEL_DISABLE_FADING` preprocessor directive, which reduces each Pixel's RAM use from 6 bytes to 3. In the Arduino IDE, add `#define PIXEL_DISABLE_FADING` to the top of your .ino file. In PlatformIO, add the following to your platformio.ini file:
+
+```ini
+[common]
+build_flags = -D PIXEL_DISABLE_FADING
+```
+
+### Enabling Accurate Fading
+
+When fading is enabled, each Pixel calculates a `step_` value, which is the difference between its current color and its next color. `step_` is not 100% accurate, especially for small changes or long fade intervals.
+
+To rectify this, each Pixel can store its target color in the `next_color_` variable, then apply the color at the end of the fade period. This guarantees that the Pixel reaches its target color, but uses an additional 3 bytes of RAM. Accurate fading is disabled by default, but you can enable it by adding the `PIXEL_ENABLE_ACCURATE_FADING` preprocessor directive. In the Arduino IDE, add `#define PIXEL_ENABLE_ACCURATE_FADING` to the top of your .ino file. In PlatformIO, add the following to your platformio.ini file:
+
+```ini
+[common]
+build_flags = -D PIXEL_ENABLE_ACCURATE_FADING
+```
+
+**Note:** Accurate fading requires fading to be enabled.

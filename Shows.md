@@ -1,17 +1,21 @@
+# Shows
+
 Shows let you schedule the execution of [Cues](Cues) at various points over the Maestro's runtime. Using a Show, you can create a list of actions that will automatically play out as the Maestro runs.
 
 ## Contents
 
-1. [Creating a Show](#creating-a-show)
-2. [Adding Events](#adding-events)
-3. [Timing Modes](#timing-modes)
-4. [Looping](#looping)
+- [Shows](#shows)
+  - [Contents](#contents)
+  - [Creating a Show](#creating-a-show)
+  - [Adding Events](#adding-events)
+  - [Timing Modes](#timing-modes)
+  - [Looping](#looping)
 
 ## Creating a Show
 
 To create a Show, call `Maestro::set_show()` and pass in an array of [Events](#adding-events). To end the Show, use `Maestro::remove_show()`.
 
-**Tip:** `set_show()` automatically initializes a [CueController](Cues) if one isn't already available.
+**Note:** `set_show()` automatically initializes the [CueController](Cues) if you haven't already done so, but you'll still need to enable CueHandlers before any `Events` can be processed.
 
 ## Adding Events
 
@@ -37,12 +41,12 @@ Maestro maestro(10, 10);
 // Initialize Event list
 int num_events = 2;
 Event events[num_events] = {
-    Event(5000, section_handler->set_canvas(0, 0, CanvasType::ColorCanvas)),
-    Event(5000, canvas_handler->draw_circle(0, 0, Colors::Green, 5, 5, 2, true))
+    Event(5000, section_handler.set_canvas(0, 0)),
+    Event(5000, canvas_handler.draw_circle(0, 0, Colors::Green, 5, 5, 2, true))
 }
 
 // Initialize the show
-Show* show = maestro.set_show(events, num_events);
+Show& show = maestro.set_show(events, num_events);
 ```
 
 ## Timing Modes
@@ -57,9 +61,9 @@ To set the timing mode, use `Show::set_timing_mode()`.
 
 ```c++
 // Use relative time
-show->set_timing_mode(Show::TimingMode::Relative);
+show.set_timing_mode(Show::TimingMode::Relative);
 ```
 
 ## Looping
 
-After a Show completes its last Event, it won't do anything. However, with looping enabled, the Show will repeat its Events indefinitely. To enable looping, call `Show::set_looping(boolean)`. To determine whether a Show is looping, call `Show::get_looping()`. Looping only works when using relative time.
+After a Show completes its last Event, it won't do anything. However, with looping enabled, the Show will jump back to the first event and repeat indefinitely. To enable looping, call `Show::set_looping(boolean)`. To determine whether a Show is looping, call `Show::get_looping()`. Looping only works when using relative time.

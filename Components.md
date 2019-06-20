@@ -1,18 +1,18 @@
-## Main Components
+## Primary Components
 
 * **[Maestros](Maestros)** are responsible for managing all other components. They also manage global options such as the refresh rate, pixel brightness, and [event queue](Shows).
 	- **[Cues](Cues)** are serialized PixelMaestro commands. Cues can be stored for later execution via a [Show](Shows), saved to a file, or transmitted to another device.
 	- **[Shows](Shows)** let you schedule events to run at a later point in the Maestro's lifetime.
-	- **[Sections](Sections)** manage individual [Pixels](Pixels) and arrange them as a logical grid. Sections also manage [Animations](Animations) and [Canvases](Canvases).
+	- **[Sections](Sections)** manage individual [Pixels](Pixels) and arrange them into grids. Sections also coordinate [Animations](Animations) and [Canvases](Canvases).
 		- **[Animations](Animations)** render visual effects on a Section.
 		- **[Canvases](Canvases)** let you draw shapes, patterns, and custom animations onto a Section.
 
-## Supporting Components
+## Secondary Components
 
 * **[Palettes](Palettes)** store colors used to draw Animations, Canvases, and other color-based components.
 	- **[Colors](Colors)** store individual colors as 24-bit RGB values (8 bits for red, green, and blue each). The Colors class also provides tools for generating custom colors and color palettes.
-	- **ColorPresets** are commonly used colors and color palettes.
-* **[Pixels](Pixels)** store color values which are then sent to an output device. Pixels are managed by Sections.
-* **[Points](Points)** identify specific locations on the Pixel grid. They're also used to define the size of a grid.
-* **[Timers](Timers)** track time for many PixelMaestro components such as Maestros, Animations, and Canvases. They determine when each component updates by comparing its update interval to the program's current runtime.
+	- **ColorPresets** provide commonly used colors and color palettes.
+* **[Pixels](Pixels)** store color values for individual LEDs. They also handle color changes and color blending caused by Animations. Pixels are managed by Sections.
+* **[Points](Points)** identify specific locations on a Pixel grid. They're also used to define the size of grids for Sections, Canvases, and other components.
+* **[Timers](Timers)** track time intervals for many PixelMaestro components such as Maestros, Animations, and Canvases. They determine when each component updates by comparing its update interval to the program's current runtime.
 * **Utility** stores commonly used functions.

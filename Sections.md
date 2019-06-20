@@ -1,122 +1,148 @@
-A Section is a logical representation of pixels laid out in a 2D grid. Sections act as a bridge for components such as [Animations](Animations) and [Canvases](Canvases) to interact directly with pixels. Each Section is managed by a [Maestro](Maestros).
+# Sections
+
+A Section is a logical representation of [Pixels](Pixels) laid out in a 2D grid. In addition to storing the Pixel grid, Sections bridge components that modify each Pixel's color values, particularly [Animations](Animations) and [Canvases](Canvases). Sections are managed by [Maestros](Maestros), with one Maestro managing multiple Sections.
 
 ## Contents
-- [Contents](#contents)
-- [Creating a Section](#creating-a-section)
-- [Interacting With Pixels](#interacting-with-pixels)
-- [Animating a Section](#animating-a-section)
-- [Displaying Custom Shapes and Patterns](#displaying-custom-shapes-and-patterns)
-- [Setting a Brightness Level](#setting-a-brightness-level)
-- [Using Layers](#using-layers)
-- [Scrolling](#scrolling)
-	- [Offsetting](#offsetting)
-- [Retrieving Pixels and Colors](#retrieving-pixels-and-colors)
-- [Updating a Section](#updating-a-section)
+
+- [Sections](#sections)
+	- [Contents](#contents)
+	- [Creating a Section](#creating-a-section)
+	- [Updating a Section](#updating-a-section)
+	- [Interacting With the Pixel Grid](#interacting-with-the-pixel-grid)
+		- [Setting a Pixel's Color](#setting-a-pixels-color)
+		- [Retrieving a Pixel's Color](#retrieving-a-pixels-color)
+	- [Animating a Section](#animating-a-section)
+	- [Displaying Custom Shapes and Patterns](#displaying-custom-shapes-and-patterns)
+	- [Setting a Brightness Level](#setting-a-brightness-level)
+	- [Using Layers](#using-layers)
+	- [Scrolling](#scrolling)
+		- [Offsetting](#offsetting)
+	- [Mirroring](#mirroring)
 
 ## Creating a Section
 
-Sections can be created in one of two ways: by declaring a `Section` object directly, or by declaring a Maestro while providing dimensions. In either case, you will need to specify the dimensions of the Section in terms of rows and columns.
+A Section can be created in one of two ways: explicitly by initializing a `Section` object and assigning it to a Maestro, or implicitly while initializing a Maestro. In either case, you will need to specify the [dimensions](Points) of the Section in terms of rows and columns.
 
-When declaring a Section directly, you will need to assign the Section to a Maestro using `Maestro::set_sections(Section* sections, uint8_t num_sections)`. The following example creates and assigns two Sections: one 10 pixels wide and 20 pixels tall, and another 30 pixels wide and 40 pixels tall:
+**Note:** A single Maestro can manage up to 256 Sections.
+
+When creating a `Section` explicitly, you will need to assign the Section to a Maestro using `Maestro::set_sections(Section* sections, uint8_t num_sections)`. The following example creates and assigns two Sections to a Maestro: one 10 pixels wide and 20 pixels tall, and another 30 pixels wide and 40 pixels tall:
 
 ```c++
-Section* sections[2] = {
+Section sections[2] = {
 	Section(10, 20),
 	Section(30, 40);
 }
 Maestro maestro(sections, 2);
 ```
 
-**Note:** A single Maestro can manage up to 256 Sections.
-
-When passing dimensions to a Maestro, declare a Maestro and pass the number of rows and columns in the constructor. This automatically allocates a single Section (which is deleted when the Maestro's lifespan ends) with the dimensions specified.
+To declare a Section implicitly, declare a `Maestro` object and pass the dimensions of the Section. This example allocates a single 10x20 Section. This Section is fully managed by the Maestro: if the Maestro is deleted, so is the Section.
 
 ```c++
-Maestro maestro(10, 20);
+Maestro maestro(10, 20, 1);
 ```
 
-## Interacting With Pixels
+## Updating a Section
 
-After calling the Section's constructor, the Section automatically allocates a [`Pixel`](Pixels) object for each pixel in the grid. Pixels are logically laid out in a 2D [Cartesian plane](https://en.wikipedia.org/wiki/Cartesian_coordinate_system), with the origin (0, 0) starting in the top-left corner and increasing as you move to the right and down. For example, the coordinates (3, 5) represent 3 Pixels to the right and 5 Pixels down. This is important for setting and accessing the color of individual Pixels later on.
+To update a Section, call `Section::update(uint32_t runtime)`. This updates the Section along with any components managed by the Section including Animations, Canvases, and Layers.
 
-To set a Pixel's color, use `Section::set_one(uint8_t x, uint8_t y, Colors::RGB* color)`. To get a Pixel's color, use `Section::get_pixel_color(uint8_t x, uint8_t y)`. Note that if an Animation is set, it will likely overwrite any colors you set using `set_one()`.
+**Note:** Instead of calling this method directly, you should use `Maestro::update()`, which automatically calls this method for you.
+
+```c++
+section.update(millis());
+```
+
+## Interacting With the Pixel Grid
+
+After calling the Section's constructor, the Section automatically allocates a [`Pixel`](Pixels) grid with the dimensions specified. This grid is logically laid out as a [Cartesian plane](https://en.wikipedia.org/wiki/Cartesian_coordinate_system), with the origin (0, 0) starting in the top-left corner and increasing as you move to the right and down. For example, the coordinates (3, 5) represent a pixel 3 spaces to the right and 5 spaces down.
+
+### Setting a Pixel's Color
+
+You can write colors directly to a Pixel using `Section::set_pixel_color(uint8_t x, uint8_t y, Colors::RGB& color)`.
 
 ```c++
 Colors::RGB blue = {0, 0, 255};
-section->set_one(3, 5, &blue);
+section.set_pixel_color(3, 5, blue);
 ```
+
+Note that other components also use `set_pixel_color()` and may overwrite your changes. To avoid this, run `set_pixel_color()` after `Section::update()` in your control loop.
+
+### Retrieving a Pixel's Color
+
+There are two ways of retrieving a Pixel's color from a Section.
+
+The first returns the Pixel's post-processed color. This takes the Pixel's color and applies any layered or post-processing effects such as Canvases, Layers, brightness, etc. This is the method you'll want to use, since it offers the greatest number of features. To get the color, use `Section::get_pixel_color(uint16_t x, uint16_t y)`, where `x` and `y` are the coordinates of the Pixel.
+
+The second method returns the Pixel's "true" color, or the color stored in memory. This is the Pixel's color before any effects have been applied, and is really only useful for manually setting colors and Animations. However, it's much less CPU-intensive. To get the color, use `Section::get_pixel(x, y).get_color()`.
 
 ## Animating a Section
 
-Animations let you display dynamic visual effects on a Section. To learn more see the [Animation](Animations) document.
+Animations let you display dynamic visual effects on a Section. To learn more, see [Animations](Animations).
 
 ## Displaying Custom Shapes and Patterns
 
-Canvases let you draw custom shapes and patterns. To learn more, see the [Canvas](Canvases) document.
+Canvases let you draw custom shapes and patterns onto a Section. To learn more, see [Canvases](Canvases).
 
 ## Setting a Brightness Level
 
-You can change the Section's brightness using `Section::set_brightness(uint8_t brightness)`. Brightness controls the luminosity of each Pixel. Brightness applies when using `Section::get_pixel_color()`, but now when retrieving a Pixel's color directly.
+You can change the Section's overall brightness using `Section::set_brightness(uint8_t brightness)`. Brightness sets the luminosity of each Pixel. You can set the brightness on a scale between 0-255, with 0 being unlit and 255 being fully lit.
 
 ## Using Layers
 
-A Layer is a second Section rendered on top of an existing Section. Each Section runs independently of the other, but the color output of the second Section is merged with the first. This lets you create and combine complex multi-layered effects.
+A Layer is a second Section rendered on top of an existing Section. When rendering the base Section, the color output of the Layer is merged with that of the base, creating a composite image. Learn more about color merging in the [Colors](Colors) document.
 
-**Tip:** Learn more about color merging in the [Colors](Colors) document.
+**Warning:** Be careful when using Layers on low-memory devices. Adding a Layer creates a duplicate framebuffer, requiring lots of RAM.
 
 ![Layers](images/layer-example.png)
 _Layering Section 2 (center) on top of Section 1 (left) using the alpha MixMode results in Section 3 (right)._
 
-Create a Layer by calling `Section::set_layer(Colors::MixMode mix_mode, uint8_t alpha)`. The `MixMode` is the method used to combine the Layer's colors with those of the base Section. The `alpha` determines the percentage that the Layer's colors are blended with the base's colors, but only when using the alpha MixMode. This method returns a new Layer, which contains these parameters as well as the Layer's Section. You can access the Layered Section directly using `Section::get_layer()->section`.
+Create a Layer by calling `Section::set_layer(Colors::MixMode mix_mode, uint8_t alpha)`. `MixMode` is the method used to combine the Layer's colors with those of the base Section, and `alpha` sets the percentage that the Layer's colors are blended with the base's colors. Note that `alpha` only applies when using the Alpha MixMode.
 
-Since any Section can have a Layer, you can stack a Layer on top of another Layer by calling `Layer::section->set_layer()`. For example, to add a second Layer, use `Section::get_layer()->section->set_layer(mix_mode, alpha)->section->set_layer(mix_mode_2, alpha_2)`.
+This method returns a new `Layer`, object, which contains a newly initialized `Section` object wholly independent of the base Section. You can access the Layer using `Section::get_layer()`, and you can access the layered Section using `Section::get_layer()->section`. You can perform any normal action on this layered Section including adding an Animation or Canvas.
+
+Since any Section can have a Layer, you can stack Layers on top of other Layers by calling `Layer::section.set_layer()`. For example, to add two new Layers onto a Section, you could use `Section::get_layer()->section.set_layer(mix_mode, alpha)->section.set_layer(mix_mode_2, alpha_2)`.
 
 ```c++
-Section base = Section(10, 10);
+Section base(10, 10);
 ...
 // Creates a new Layer and sets its Animation.
 // The final color will be 50% of the base color and 50% of the overlaid color.
-Layer* layer = base.set_layer(Colors::MixMode::Alpha, 127);
-Animation* layer_animation = layer->section->set_animation(AnimationType::RadialAnimation);
-layer_animation->set_palette(ColorPresets::Colorwheel_Palette);
+Layer& layer = base.set_layer(Colors::MixMode::Alpha, 127);
+Animation& layer_animation = layer.section->set_animation(AnimationType::RadialAnimation);
+layer_animation.set_palette(ColorPresets::Colorwheel_Palette);
 ```
 
 ## Scrolling
 
-Scrolling shifts each Pixel across the Section, making it appear as if the entire Section is moving. Use `Section::set_scroll(uint16_t x_interval, uint16_t y_interval, bool x_reverse, bool y_reverse)` to define the scroll interval and direction along the x and y axes. The scroll interval is the amount of time it takes for the Section to complete a single scroll and return to its starting position. Reverse swaps the direction that Pixels move across the Section. By default, scrolling on the x axis moves the grid from right to left, and scrolling on the y axis moves the grid from bottom to top.
+Scrolling shifts the entire pixel grid across the Section, making it appear as if the Section is moving. Scrolling is measured in terms of speed (how long it takes to scroll any one pixel from one end of the Section to the other). `Section::set_scroll(uint16_t x_interval, uint16_t y_interval, bool x_reverse, bool y_reverse)` sets both the amount of time to complete a scroll and the direction to scroll across the x and y axes. `interval` is the amount of time it takes for the Section to complete a single scroll, and `reverse` swaps the direction of the scroll. By default, scrolling on the x axis moves the grid from right to left, and scrolling on the y axis moves the grid from bottom to top.
 
-**Tip:** The apparent scrolling speed changes relative to the size of the grid. A 10x10 grid will appear to scroll much slower than a 50x50 grid even if they both have the same scroll interval. This is because the 50x50 grid needs to cover 50 pixels in the same amount of time that the smaller grid only needs to cover 10, even though they both complete at the same time.
+**Tip:** The apparent scrolling speed changes relative to the size of the grid. A 10x10 grid will appear to scroll much slower than a 50x50 grid even if they both have the same scroll interval. This is because the 50x50 grid needs to cover a larger distance (50 pixels) in the same amount of time that the smaller grid only needs to cover 10.
 
 This example scrolls to the right once every 2000 milliseconds and down once every 1000 milliseconds.
 
 ```c++
-section->set_scroll(2000, 1000, false, true);
+section.set_scroll(2000, 1000, false, true);
 ```
 
-To disable scrolling on either axis, set its scroll rate to 0. You can also completely disable scrolling by calling `remove_scroll()`.
+To disable scrolling on either axis, set its scroll rate to 0. You can also completely disable scrolling by calling `Section::remove_scroll()`.
 
 **Tip:** Disabling scrolling will stop the grid in its current location. If you want to move the grid back to the center, set its [offset](#offsetting) to 0.
 
 ### Offsetting
 
-Offsetting shifts the Section from it's center by the specified number of Pixels. This is similar to [scrolling](#scrolling), except it's a one-time operation.
+Offsetting shifts the Section from its default position by a certain number of pixels. This is similar to [scrolling](#scrolling), except it's a one-time operation.
 
 **Note:** If scrolling is enabled, the offset values will be overridden each time the Section updates.
 
 ```c++
-section->set_offset(5, 1);
+section.set_offset(5, 1);
 ```
 
-## Retrieving Pixels and Colors
+## Mirroring
 
-You can fetch the current color of any Pixel using `Section::get_pixel_color(uint16_t x, uint16_t y)`. This takes the Pixel's current color, mixes in the Canvas and Layer colors (if set), applies the Section's brightness level, and returns an RGB value which you can forward to your output device.
-
-You can also retrieve a Pixel's color using `Maestro::get_pixel_color(uint8_t section_index, uint16_t x, uint16_t y)`.
-
-## Updating a Section
-
-To update a Section, call `Section::update(uint32_t runtime)`. This updates the Section along with any objects managed by the Section including the Animation, Canvas, Pixels, and Layers. However, you should use `Maestro::update()`, which automatically calls this method for you.
+Mirroring shows a reflection of the Section across the center of the x or y axis.
 
 ```c++
-section.update(millis());
+bool mirror_x = true;
+bool mirror_y = false;
+section.set_mirror(mirror_x, mirror_y);
 ```
